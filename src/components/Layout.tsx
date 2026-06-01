@@ -64,7 +64,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 overflow-hidden flex flex-col">
+      <main className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex flex-col">
         <Outlet />
       </main>
     </div>

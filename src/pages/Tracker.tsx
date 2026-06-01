@@ -357,9 +357,9 @@ export default function Tracker() {
         </div>
       </div>
 
-      <div className="flex h-[580px] xl:h-[650px] border border-slate-700 rounded-xl overflow-hidden bg-slate-800 shadow-xl">
+      <div className="flex flex-col md:flex-row h-auto min-h-[600px] md:h-[580px] xl:h-[650px] border border-slate-700 rounded-xl overflow-hidden bg-slate-800 shadow-xl">
         {/* 列 1: Parts */}
-        <div className={`w-1/4 relative flex flex-col ${!selectedPartId ? 'border-2 z-20 part-border-pulse' : 'border-r border-slate-700'}`}>
+        <div className={`w-full md:w-1/4 h-48 md:h-auto relative flex flex-col ${!selectedPartId ? 'border-b-2 md:border-b-0 md:border-r-2 z-20 part-border-pulse' : 'border-b md:border-b-0 md:border-r border-slate-700'}`}>
           <div className="absolute inset-0 overflow-y-auto bg-slate-800/50 flex flex-col">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 flex justify-between items-center z-10">
             <span>阶段</span>
@@ -394,9 +394,9 @@ export default function Tracker() {
         </div>
 
         {/* 列 2: Mechanics */}
-        <div className="w-1/3 border-r border-slate-700 overflow-y-auto bg-slate-800/80 flex flex-col">
+        <div className="w-full md:w-1/3 h-48 md:h-auto border-b md:border-b-0 md:border-r border-slate-700 overflow-y-auto bg-slate-800/80 flex flex-col">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 flex justify-between items-center z-10">
-            <span>机制 (Mechanic)</span>
+            <span>机制</span>
             {selectedPart && (
               <button 
                 onClick={() => setShowMechModal(true)} 
@@ -447,7 +447,7 @@ export default function Tracker() {
         </div>
 
         {/* 列 3: 录入面板 */}
-        <div className="flex-1 overflow-y-auto bg-slate-800 relative">
+        <div className="w-full md:flex-1 h-96 md:h-auto overflow-y-auto bg-slate-800 relative">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 z-10 flex justify-between items-center">
             <span>犯错详情录入</span>
             <button 
