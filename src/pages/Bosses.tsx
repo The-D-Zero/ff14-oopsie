@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAppStore } from '../store';
+import { Tooltip as HintTooltip } from '../components/Tooltip';
 import { useSearchParams } from 'react-router-dom';
 import type { BossPart, Mechanic, BossProfile } from '../store';
 import { Plus, Trash2, GripVertical, ChevronDown, ChevronRight, Download, Upload } from 'lucide-react';
@@ -83,7 +84,7 @@ function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId
         />
         
         <div className="border-t border-slate-700/50 pt-2 mt-2">
-          <p className="text-xs text-slate-400 mb-2">错误点预设 (在记录面板也可随时添加)</p>
+          <p className="text-xs text-slate-400 mb-2 flex items-center gap-1">错误点预设 <HintTooltip content="预设常见的错因可加快打本时的记录速度。您在记录面板依然可以随时输入临时的错因。" /></p>
           <div className="flex flex-wrap gap-2 items-center">
             {mechanic.errorPoints.filter(ep => !ep.isDeleted).map(ep => (
               <div key={ep.id} className="flex items-center gap-1 bg-slate-800 border border-slate-600 px-2 py-1 rounded text-xs">
@@ -328,7 +329,7 @@ export default function Bosses() {
                 <h2 className="text-xl font-bold">{activeBoss.name} - 阶段编辑</h2>
                 <div className="flex gap-2">
                   <button onClick={handleExport} className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
-                    <Upload size={16} /> 导出副本模板
+                    <Upload size={16} /> 导出副本模板 <HintTooltip content="将当前副本的所有阶段、机制和预设错因打包导出为 JSON 文件，可以分享给其他队伍直接一键导入。" />
                   </button>
                   <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 text-sm bg-slate-700 hover:bg-slate-600 text-white py-1 px-3 rounded transition-colors">
           <Plus size={16} /> 添加阶段

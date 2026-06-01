@@ -4,6 +4,7 @@ import { FileDown, Calendar, Edit, Trash2, Plus, GripVertical } from 'lucide-rea
 import Papa from 'papaparse';
 import DateRangePicker from '../components/DateRangePicker';
 import { getLogicalDate } from '../utils/date';
+import { Tooltip as HintTooltip } from '../components/Tooltip';
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
@@ -370,7 +371,7 @@ export default function Logs() {
             className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-500 text-white px-3 py-1.5 rounded text-sm transition-colors font-medium"
           >
             <FileDown size={16} />
-            导出 CSV
+            <span className="flex items-center gap-1">导出 CSV <HintTooltip content="导出的表格数据受上方队伍、日期等过滤器的影响，支持用 Excel 直接打开进行细致复盘。" /></span>
           </button>
         </div>
       </div>
@@ -392,7 +393,7 @@ export default function Logs() {
               <tr>
                 <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap pl-8">把数 / 日期</th>
                 <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap">阶段与机制</th>
-                <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap">错因与玩家</th>
+                <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap"><span className="flex items-center gap-1">错因与玩家 <HintTooltip content="点击某条日志记录的“修改”按钮，或直接在此处双击，可以修改文本或错误等级。" /></span></th>
                 <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap">级别</th>
                 <th className="p-3 border-b border-slate-700 text-slate-400 font-medium whitespace-nowrap">备注</th>
                 <th className="p-3 border-b border-slate-700 text-slate-400 font-medium text-right whitespace-nowrap w-32">操作</th>

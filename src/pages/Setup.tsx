@@ -48,7 +48,7 @@ export default function Setup() {
         )}
 
         <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 mb-6">
-          <h2 className="text-blue-400 font-bold mb-2">📊 改善计划 (遥测)</h2>
+          <h2 className="text-blue-400 font-bold mb-2 flex items-center gap-2">📊 改善计划 (遥测) <span className="text-sm text-slate-400 font-normal">(不勾选也可正常使用)</span></h2>
           <p className="text-sm text-slate-300 mb-3">
             为了帮助优化此应用，您可以选择匿名发送基础统计数据。数据仅用于在 NGA 等平台发表相关副本的宏观犯错率分析贴。
           </p>

@@ -75,7 +75,7 @@ export default function Settings() {
 
       <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-sm flex flex-col gap-4">
         <div className="flex items-center gap-2 text-blue-400 font-bold mb-2">
-          <Activity size={20} /> 统计与遥测
+          <Activity size={20} /> 统计与遥测 <span className="text-sm text-slate-400 font-normal">(不勾选也可正常使用)</span>
         </div>
         <p className="text-sm text-slate-400 mb-2">
           遥测数据将帮助我们优化应用。这些数据仅用于在 NGA 等平台发表相关副本的宏观犯错率分析贴。

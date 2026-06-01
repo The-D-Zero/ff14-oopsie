@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useAppStore, type PlayerStatus } from '../store';
 import { Plus, Trash2, Users, BarChart2, Activity, X, Settings, HelpCircle, Save } from 'lucide-react';
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { Tooltip as HintTooltip } from '../components/Tooltip';
 import DateRangePicker from '../components/DateRangePicker';
 import { getLogicalDate } from '../utils/date';
 
@@ -283,6 +284,7 @@ export default function Teams() {
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-lg font-bold flex items-center gap-2">
                     <Users size={20} className="text-blue-400" /> 队员管理
+                    <HintTooltip content="点击玩家的游戏ID、位置或职业即可直接修改。右侧色块可调整图表颜色。&#10;当固定队成员请假需替补时，可将其“下场”，下场的成员暂不出现在今日的记录网格中。" />
                   </h2>
                   <div className="flex items-center gap-2">
                     <button onClick={() => {
@@ -495,7 +497,7 @@ export default function Teams() {
                           width={120}
                         />
 
-                        <Tooltip 
+                        <RechartsTooltip 
                           contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px' }}
                           itemStyle={{ color: '#e2e8f0' }}
                           formatter={(value: any, name: any) => {
@@ -540,7 +542,7 @@ export default function Teams() {
                           <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
                           <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} tickMargin={10} />
                           <YAxis stroke="#94a3b8" fontSize={12} />
-                          <Tooltip 
+                          <RechartsTooltip 
                             contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px' }}
                             itemStyle={{ color: '#e2e8f0' }}
                           />
@@ -558,7 +560,7 @@ export default function Teams() {
                   {/* 机制犯错占比 */}
                   <div className="h-[300px] flex flex-col">
                     <div className="flex justify-between items-center mb-4">
-                      <h3 className="text-sm text-slate-400 font-medium">机制犯错分布 (嵌套图)</h3>
+                      <h3 className="text-sm text-slate-400 font-medium flex items-center gap-1">机制犯错分布 (嵌套图) <HintTooltip content="内圈展示副本阶段的犯错占比，外圈展示该阶段下具体机制的犯错占比。" /></h3>
                       <div className="scale-90 origin-right">
                         <DateRangePicker value={pieDateRange} onChange={setPieDateRange} availableDates={activeDates} />
                       </div>
@@ -596,7 +598,7 @@ export default function Teams() {
                               <Cell key={`cell-mech-${index}`} fill={COLORS[index % COLORS.length]} />
                             ))}
                           </Pie>
-                          <Tooltip 
+                          <RechartsTooltip 
                             contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569', borderRadius: '8px' }}
                             itemStyle={{ color: '#e2e8f0' }}
                           />
@@ -727,8 +729,8 @@ export default function Teams() {
 
               {/* Day Reset Time */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">
-                  结算跨天时间
+                <label className="block text-sm font-medium text-slate-300 mb-1 flex items-center gap-1">
+                  结算跨天时间 <HintTooltip content="用于在数据分析和明细中分割每一天的活动记录。FF14 玩家通常习惯将凌晨（如 04:00）作为新一天的开始。" />
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -752,17 +754,12 @@ export default function Teams() {
                   />
                   <div className="flex items-center gap-1.5 flex-1">
                     <span className="text-sm text-slate-200">初见庆祝模式</span>
-                    <div className="relative group flex items-center">
-                      <HelpCircle size={14} className="text-slate-400 cursor-help" />
-                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-60 p-2 bg-slate-800 border border-slate-600 text-xs text-slate-300 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                        开启后，第一次到达新机制时可以免选人直接记录并伴随特效。该记录不计入个人犯错。“机制初见容错次数”则决定了对同一个新机制可以记录多少次初见庆祝（适合全员秒杀且一次看不清机制的场景）。
-                      </div>
-                    </div>
+                    <HintTooltip content="全团到达新进度的庆祝按钮！不计入任何人的个人犯错，但会自动推进团队的开荒总把数。" />
                   </div>
                 </label>
                 {tempSettings.celebrationMode && (
                   <div className="mt-2 ml-6 flex items-center gap-2">
-                    <label className="text-sm text-slate-400">机制初见容错次数:</label>
+                    <label className="text-sm text-slate-400 flex items-center gap-1">机制初见容错次数: <HintTooltip content="设定开荒新进度时，允许连续记录多少次免责的“初见把数”。" /></label>
                     <div className="flex items-center gap-1">
                       <button 
                         onClick={() => setTempSettings(s => ({ ...s, celebrationAllowance: Math.max(0, s.celebrationAllowance - 1) }))}
@@ -787,7 +784,7 @@ export default function Teams() {
               {/* Error Levels */}
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1 flex justify-between items-center">
-                  <span>错误分级 (最多 5 项)</span>
+                  <span className="flex items-center gap-1">错误分级 (最多 5 项) <HintTooltip content="可根据犯错的影响程度自定义等级（如：伤害降低是小问题，死亡是中问题，导致团灭是大问题）。排在第一位的等级通常为“团灭”，将作为计算“总把数”的依据。" /></span>
                   {tempSettings.errorLevels.length < 5 && (
                     <button 
                       onClick={() => setTempSettings(s => ({ ...s, errorLevels: [...s.errorLevels, '个人死亡'] }))}

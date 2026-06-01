@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { getLogicalDate } from '../utils/date';
 import confetti from 'canvas-confetti';
 import { History, PartyPopper, Save } from 'lucide-react';
+import { Tooltip as HintTooltip } from '../components/Tooltip';
 
 function SortablePartItem({ part, isSelected, onClick, onDelete, onManage }: { part: BossPart, isSelected: boolean, onClick: () => void, onDelete: (e: React.MouseEvent) => void, onManage: (e: React.MouseEvent) => void }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: part.id });
@@ -352,7 +353,7 @@ export default function Tracker() {
             <Hash size={16} /> 本日第 {todayPullNumber} 把
           </div>
           <div className="flex items-center gap-1.5 text-purple-400 font-medium px-2">
-            <Target size={16} /> 总计第 {currentPull} 把
+            <Target size={16} /> 总计第 {currentPull} 把 <HintTooltip content="把数是由本队当前的最高错误等级（默认‘团灭’）的总记录次数自动估算得出的。" />
           </div>
         </div>
       </div>
@@ -362,7 +363,7 @@ export default function Tracker() {
         <div className={`w-full md:w-1/4 h-48 md:h-auto relative flex flex-col ${!selectedPartId ? 'border-b-2 md:border-b-0 md:border-r-2 z-20 part-border-pulse' : 'border-b md:border-b-0 md:border-r border-slate-700'}`}>
           <div className="absolute inset-0 overflow-y-auto bg-slate-800/50 flex flex-col">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 flex justify-between items-center z-10">
-            <span>阶段</span>
+            <span className="flex items-center gap-1">阶段 <HintTooltip content="按住并拖拽阶段区块，可以快捷调整它们在列表中的上下顺序。" /></span>
             <button onClick={() => setShowPartModal(true)} className="text-blue-400 hover:text-blue-300 p-1 rounded bg-blue-400/10"><Plus size={14} /></button>
           </div>
           <div className="p-2 space-y-1 flex-1">
@@ -396,7 +397,7 @@ export default function Tracker() {
         {/* 列 2: Mechanics */}
         <div className="w-full md:w-1/3 h-48 md:h-auto border-b md:border-b-0 md:border-r border-slate-700 overflow-y-auto bg-slate-800/80 flex flex-col">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 flex justify-between items-center z-10">
-            <span>机制</span>
+            <span className="flex items-center gap-1">机制 <HintTooltip content="按住并拖拽机制区块，可以快捷调整它们在列表中的上下顺序。" /></span>
             {selectedPart && (
               <button 
                 onClick={() => setShowMechModal(true)} 
@@ -578,7 +579,7 @@ export default function Tracker() {
                     onClick={() => handleRecordMistake('初见', true)}
                     className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-2 rounded-lg shadow-lg transition-all active:scale-[0.98] flex justify-center items-center gap-2 mt-2 border border-purple-400/30"
                   >
-                    <PartyPopper size={18} className="text-yellow-300" /> 初见庆祝 (进度+1, 不计犯错)
+                    <span className="flex items-center gap-2"><PartyPopper size={18} className="text-yellow-300" /> 初见庆祝 (进度+1)</span> <HintTooltip content="全团到达新进度的庆祝按钮！不计入任何人的个人犯错，但会自动推进团队的开荒总把数。" />
                   </button>
                 )}
                 <div className="flex flex-wrap gap-2">
