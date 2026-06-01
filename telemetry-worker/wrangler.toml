@@ -1,13 +1,10 @@
-name = "ff14-oopsie-telemetry"
-main = "src/index.js"
-compatibility_date = "2024-05-12"
+name = "telemetry-worker"
+main = "src/index.ts"
+compatibility_date = "2024-05-29"
+compatibility_flags = ["nodejs_compat"]
 
-# 启用 Cloudflare Analytics Engine 进行超便宜的高并发事件收集
-[analytics_engine]
-bindings = [
-  { name = "TELEMETRY_DATA", dataset = "ff14_oopsie_telemetry" }
-]
-
-# 在这里配置 CORS 允许的域名
-[vars]
-ALLOWED_ORIGIN = "https://ff14-oopsie.pages.dev"
+# We will fill database_id here after creating it
+[[d1_databases]]
+binding = "DB"
+database_name = "ff14_oopsie_telemetry"
+database_id = "b2479b6c-844e-4e87-899d-8d7a33810cea"
