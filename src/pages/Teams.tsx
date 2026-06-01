@@ -329,7 +329,7 @@ export default function Teams() {
                           {editPlayerForm.roleSelect === '其他' && (
                             <input type="text" value={editPlayerForm.roleCustom} onChange={e => setEditPlayerForm(s => ({...s, roleCustom: e.target.value}))} className="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-blue-500 font-bold text-blue-400" placeholder="自定义位置" />
                           )}
-                          <input type="text" value={editPlayerForm.name} onChange={e => setEditPlayerForm(s => ({...s, name: e.target.value}))} className="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-blue-500" placeholder="ID (选填)" />
+                          <input type="text" value={editPlayerForm.name} onChange={e => setEditPlayerForm(s => ({...s, name: e.target.value}))} className="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm focus:outline-none focus:border-blue-500" placeholder="游戏ID (选填)" />
                           <input type="text" value={editPlayerForm.job} onChange={e => setEditPlayerForm(s => ({...s, job: e.target.value}))} className="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm text-slate-400 focus:outline-none focus:border-blue-500" placeholder="职业 (选填)" />
                           <div className="flex gap-2 mt-1">
                             <button onClick={() => {
@@ -406,7 +406,7 @@ export default function Teams() {
                     </div>
                   )}
                   <div className="flex flex-col gap-1 flex-1 min-w-[120px]">
-                    <label className="text-xs text-slate-400">ID (选填)</label>
+                    <label className="text-xs text-slate-400">游戏ID (选填)</label>
                     <input type="text" value={newPlayerName} onChange={e => setNewPlayerName(e.target.value)} className="bg-slate-800 border border-slate-600 rounded px-2 py-1.5 text-sm focus:border-blue-500 outline-none text-white" placeholder="例如: 丝瓜卡夫卡@拂晓之间" />
                   </div>
                   <div className="flex flex-col gap-1 flex-1 min-w-[120px]">
@@ -464,7 +464,7 @@ export default function Teams() {
                         onClick={() => setChartView('part')} 
                         className={`px-3 py-1 rounded transition-colors ${chartView === 'part' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`}
                       >
-                        按 Part
+                        按阶段
                       </button>
                       <button 
                         onClick={() => setChartView('mechanic')} 
@@ -863,7 +863,7 @@ export default function Teams() {
               <div className="flex gap-2 text-xs text-slate-400 px-1">
                 <div className="w-1/4">位置</div>
                 <div className="w-1/3">职业 (选填)</div>
-                <div className="flex-1">ID (选填)</div>
+                <div className="flex-1">游戏ID (选填)</div>
                 <div className="w-8"></div>
               </div>
               {batchRows.map((row, idx) => (

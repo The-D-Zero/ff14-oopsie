@@ -362,7 +362,7 @@ export default function Tracker() {
         <div className={`w-1/4 relative flex flex-col ${!selectedPartId ? 'border-2 z-20 part-border-pulse' : 'border-r border-slate-700'}`}>
           <div className="absolute inset-0 overflow-y-auto bg-slate-800/50 flex flex-col">
           <div className="sticky top-0 bg-slate-800/90 backdrop-blur text-xs font-bold text-slate-400 uppercase tracking-wider p-3 border-b border-slate-700 flex justify-between items-center z-10">
-            <span>阶段 (Part)</span>
+            <span>阶段</span>
             <button onClick={() => setShowPartModal(true)} className="text-blue-400 hover:text-blue-300 p-1 rounded bg-blue-400/10"><Plus size={14} /></button>
           </div>
           <div className="p-2 space-y-1 flex-1">
@@ -660,7 +660,7 @@ export default function Tracker() {
       {showPartModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
           <div className="bg-slate-800 border border-slate-600 rounded-xl p-6 w-96 shadow-2xl">
-            <h3 className="text-lg font-bold mb-4">添加新阶段 (Part)</h3>
+            <h3 className="text-lg font-bold mb-4">添加新阶段</h3>
             <input
               type="text"
               autoFocus

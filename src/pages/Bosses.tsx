@@ -142,13 +142,12 @@ function SortablePart({ part, bossId, isExpanded, togglePart }: { part: BossPart
           {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
         </button>
         <div className="flex-1 flex items-center gap-4">
-          <input
-            type="text"
-            value={part.name}
-            onChange={(e) => updateBossPart(bossId, part.id, { name: e.target.value })}
-            className="bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-blue-500 rounded px-2 py-1 text-white font-semibold"
-            placeholder="Part 名称"
-          />
+          <input 
+              value={part.name} 
+              onChange={(e) => updateBossPart(bossId, part.id, { name: e.target.value })}
+              className="bg-transparent text-white font-bold w-full focus:outline-none focus:border-b border-blue-500"
+              placeholder="阶段名称"
+            />
           <div className="flex items-center gap-2 text-sm text-slate-400">
             <span>限时:</span>
             <input
@@ -331,9 +330,9 @@ export default function Bosses() {
                   <button onClick={handleExport} className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
                     <Upload size={16} /> 导出副本模板
                   </button>
-                  <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded text-sm transition-colors">
-                    <Plus size={16} /> 添加阶段 (Part)
-                  </button>
+                  <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 text-sm bg-slate-700 hover:bg-slate-600 text-white py-1 px-3 rounded transition-colors">
+          <Plus size={16} /> 添加阶段
+        </button>
                   <button onClick={() => {
                     if (confirm('确认删除该副本吗？相关联的队伍数据将会受到影响。')) {
                       deleteBossProfile(activeBoss.id);

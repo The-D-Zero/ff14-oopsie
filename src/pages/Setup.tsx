@@ -310,7 +310,7 @@ export default function Setup() {
           <div className="space-y-2 max-h-[40vh] overflow-y-auto pr-2">
             <div className="flex gap-2 text-xs text-slate-400 px-1">
               <div className="w-1/4">位置</div>
-              <div className="flex-1">ID (选填)</div>
+              <div className="flex-1">游戏ID (选填)</div>
               <div className="w-1/3">职业 (选填)</div>
               <div className="w-8"></div>
             </div>
