@@ -19,7 +19,8 @@ export default function Teams() {
   const [progressionMode, setProgressionMode] = useState(false);
   
   const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [tempSettings, setTempSettings] = useState<{ bossId: string; dayResetTime: string; celebrationMode: boolean; progressionMode: boolean; errorLevels: string[]; celebrationAllowance: number }>({
+  const [tempSettings, setTempSettings] = useState<{ name: string; bossId: string; dayResetTime: string; celebrationMode: boolean; progressionMode: boolean; errorLevels: string[]; celebrationAllowance: number }>({
+    name: '',
     bossId: '',
     dayResetTime: '04:00',
     celebrationMode: false,
@@ -293,6 +294,7 @@ export default function Teams() {
                   <div className="flex items-center gap-2">
                     <button onClick={() => {
                       setTempSettings({
+                        name: activeTeam.name || '',
                         bossId: activeTeam.bossId,
                         dayResetTime: activeTeam.dayResetTime || '04:00',
                         celebrationMode: activeTeam.celebrationMode ?? false,
@@ -724,6 +726,18 @@ export default function Teams() {
                 </button>
               </div>
 
+              {/* Team Name Update */}
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1 flex items-center gap-1">队伍名称 <HintTooltip content="修改队伍名称完全兼容所有已有的历史记录，因为后台靠唯一ID绑定数据。" /></label>
+                <input
+                  type="text"
+                  value={tempSettings.name}
+                  onChange={(e) => setTempSettings(s => ({ ...s, name: e.target.value }))}
+                  className="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500 text-white"
+                  placeholder="输入队伍名称"
+                />
+              </div>
+
               {/* Boss ID Update */}
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1">所属副本</label>
@@ -855,6 +869,7 @@ export default function Teams() {
               <button
                 onClick={() => {
                   updateTeamSettings(activeTeam.id, {
+                    name: tempSettings.name.trim() || activeTeam.name,
                     bossId: tempSettings.bossId,
                     dayResetTime: tempSettings.dayResetTime,
                     celebrationMode: tempSettings.celebrationMode,
