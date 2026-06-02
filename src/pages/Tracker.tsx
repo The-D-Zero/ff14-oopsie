@@ -268,10 +268,11 @@ export default function Tracker() {
       return;
     }
 
-    if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0 || selectedPlayerIds.length === 0) return;
+    if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0) return;
     
     // Multiply records: Player X ErrorPoint
-    selectedPlayerIds.forEach(playerId => {
+    const playersToRecord = selectedPlayerIds.length > 0 ? selectedPlayerIds : ['none'];
+    playersToRecord.forEach(playerId => {
       selectedEpIds.forEach(epId => {
         addMistake({
           teamId: activeTeam.id,
@@ -300,11 +301,12 @@ export default function Tracker() {
   };
 
   const handleRetroactiveRecord = () => {
-    if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0 || selectedPlayerIds.length === 0) return;
+    if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0) return;
     if (retroPull === '' || retroPull < 1) return;
 
     const mistakesToInsert: any[] = [];
-    selectedPlayerIds.forEach(playerId => {
+    const playersToRecord = selectedPlayerIds.length > 0 ? selectedPlayerIds : ['none'];
+    playersToRecord.forEach(playerId => {
       selectedEpIds.forEach(epId => {
         mistakesToInsert.push({
           teamId: activeTeam.id,

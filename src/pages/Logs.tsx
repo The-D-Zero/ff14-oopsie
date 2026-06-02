@@ -16,6 +16,8 @@ function SortableRow({ m, isEditing, boss, activeTeam, editData, setEditData, ed
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
 
   const getPlayerName = (id: string) => {
+    if (id === 'none') return '（未指定队员）';
+    if (id === 'team') return '全队';
     if (!activeTeam) return id;
     const p = activeTeam.players.find((player: any) => player.id === id);
     if (p) return p.name || p.role;
@@ -198,6 +200,8 @@ export default function Logs() {
   const boss = bossProfiles.find(b => b.id === activeTeam?.bossId);
 
   const getPlayerName = (id: string) => {
+    if (id === 'none') return '（未指定队员）';
+    if (id === 'team') return '全队';
     if (!activeTeam) return id;
     const p = activeTeam.players.find(player => player.id === id);
     if (p) return p.name || p.role;
