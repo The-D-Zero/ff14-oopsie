@@ -269,6 +269,7 @@ export default function Tracker() {
     }
 
     if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0) return;
+    if (!activeTeam.progressionMode && selectedPlayerIds.length === 0) return;
     
     // Multiply records: Player X ErrorPoint
     const playersToRecord = selectedPlayerIds.length > 0 ? selectedPlayerIds : ['none'];
@@ -302,6 +303,7 @@ export default function Tracker() {
 
   const handleRetroactiveRecord = () => {
     if (!selectedPart || !selectedMechanic || selectedEpIds.length === 0) return;
+    if (!activeTeam.progressionMode && selectedPlayerIds.length === 0) return;
     if (retroPull === '' || retroPull < 1) return;
 
     const mistakesToInsert: any[] = [];

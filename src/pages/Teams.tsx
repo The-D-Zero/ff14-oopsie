@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useAppStore, type PlayerStatus } from '../store';
-import { Plus, Trash2, Users, BarChart2, Activity, X, Settings, HelpCircle, Save } from 'lucide-react';
+import { Plus, Trash2, Users, BarChart2, Activity, X, Settings, Save } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { Tooltip as HintTooltip } from '../components/Tooltip';
 import DateRangePicker from '../components/DateRangePicker';
@@ -16,12 +16,14 @@ export default function Teams() {
   const [selectedBossId, setSelectedBossId] = useState('');
   const [showCreateTeamModal, setShowCreateTeamModal] = useState(false);
   const [celebrationMode, setCelebrationMode] = useState(false);
+  const [progressionMode, setProgressionMode] = useState(false);
   
   const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [tempSettings, setTempSettings] = useState<{ bossId: string; dayResetTime: string; celebrationMode: boolean; errorLevels: string[]; celebrationAllowance: number }>({
+  const [tempSettings, setTempSettings] = useState<{ bossId: string; dayResetTime: string; celebrationMode: boolean; progressionMode: boolean; errorLevels: string[]; celebrationAllowance: number }>({
     bossId: '',
     dayResetTime: '04:00',
     celebrationMode: false,
+    progressionMode: false,
     errorLevels: ['团灭'],
     celebrationAllowance: 1,
   });
@@ -60,10 +62,12 @@ export default function Teams() {
       bossId: selectedBossId,
       players: [],
       celebrationMode,
+      progressionMode,
     });
     setNewTeamName('');
     setSelectedBossId('');
     setCelebrationMode(false);
+    setProgressionMode(false);
   };
 
   const handleAddPlayer = () => {
@@ -292,6 +296,7 @@ export default function Teams() {
                         bossId: activeTeam.bossId,
                         dayResetTime: activeTeam.dayResetTime || '04:00',
                         celebrationMode: activeTeam.celebrationMode ?? false,
+                        progressionMode: activeTeam.progressionMode ?? false,
                         errorLevels: activeTeam.errorLevels || ['团灭', '机制错', '走位错', '贪输出', '忘了'],
                         celebrationAllowance: activeTeam.celebrationAllowance ?? 1
                       });
@@ -661,12 +666,19 @@ export default function Teams() {
                 />
                 <div className="flex items-center gap-1.5 flex-1">
                   <span className="text-sm text-slate-200">开启"初见庆祝模式"</span>
-                  <div className="relative group flex items-center">
-                    <HelpCircle size={14} className="text-slate-400 cursor-help" />
-                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-2 bg-slate-800 border border-slate-600 text-xs text-slate-300 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                      开启后，第一次到达新阶段时可以在不选中犯错点和队员的情况下直接记录，同时会有庆祝特效。
-                    </div>
-                  </div>
+                  <HintTooltip content="开启后，第一次到达新机制时可以免选人直接记录并伴随特效。该记录不计入个人犯错。在队伍设置中还可以调整“初见容错次数”。" />
+                </div>
+              </label>
+              <label className="flex items-center gap-2 mt-2 p-3 bg-slate-900/50 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+                <input 
+                  type="checkbox" 
+                  checked={progressionMode}
+                  onChange={(e) => setProgressionMode(e.target.checked)}
+                  className="w-4 h-4 rounded border-slate-600 text-emerald-500 focus:ring-emerald-500 bg-slate-800"
+                />
+                <div className="flex items-center gap-1.5 flex-1">
+                  <span className="text-sm text-slate-200">开启"仅进度记录模式"</span>
+                  <HintTooltip content="开启后，可以不选择任何犯错队员直接记录错误（数据将归属于“未指定队员”）。适用于纯粹记录队伍整体进度而不需要精确到个人分锅的场景。" />
                 </div>
               </label>
               <button
@@ -757,6 +769,18 @@ export default function Teams() {
                     <HintTooltip content="全团到达新进度的庆祝按钮！不计入任何人的个人犯错，但会自动推进团队的开荒总把数。" />
                   </div>
                 </label>
+                <label className="flex items-center gap-2 mt-2 p-3 bg-slate-900/50 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+                  <input 
+                    type="checkbox" 
+                    checked={tempSettings.progressionMode}
+                    onChange={(e) => setTempSettings(s => ({ ...s, progressionMode: e.target.checked }))}
+                    className="w-4 h-4 rounded border-slate-600 text-blue-500 focus:ring-blue-500 bg-slate-800"
+                  />
+                  <div className="flex items-center gap-1.5 flex-1">
+                    <span className="text-sm text-slate-200">仅进度记录模式</span>
+                    <HintTooltip content="开启后，可以不选择任何犯错队员直接记录错误（数据将归属于“未指定队员”）。适用于纯粹记录队伍整体进度而不需要精确到个人分锅的场景。" />
+                  </div>
+                </label>
                 {tempSettings.celebrationMode && (
                   <div className="mt-2 ml-6 flex items-center gap-2">
                     <label className="text-sm text-slate-400 flex items-center gap-1">机制初见容错次数: <HintTooltip content="设定开荒新进度时，允许连续记录多少次免责的“初见把数”。" /></label>
@@ -834,6 +858,7 @@ export default function Teams() {
                     bossId: tempSettings.bossId,
                     dayResetTime: tempSettings.dayResetTime,
                     celebrationMode: tempSettings.celebrationMode,
+                    progressionMode: tempSettings.progressionMode,
                     errorLevels: tempSettings.errorLevels.filter(l => l.trim()),
                     celebrationAllowance: tempSettings.celebrationAllowance
                   });

@@ -81,6 +81,7 @@ export interface Team {
   dayResetTime?: string;
   errorLevels?: string[];
   celebrationMode?: boolean;
+  progressionMode?: boolean;
   celebrationAllowance?: number;
 }
 
@@ -307,6 +308,7 @@ export const useAppStore = create<AppState>()(
           dayResetTime: '04:00',
           errorLevels: ['团灭'],
           celebrationMode: false,
+          progressionMode: false,
           ...team, 
         };
         return {

@@ -14,6 +14,7 @@ export default function Setup() {
   const [partName, setPartName] = useState('P1');
   const [teamName, setTeamName] = useState('绝小丑-晚间队');
   const [celebrationMode, setCelebrationMode] = useState(true);
+  const [progressionMode, setProgressionMode] = useState(false);
 
   const defaultRoles = ['MT', 'ST', 'H1', 'H2', 'D1', 'D2', 'D3', 'D4'];
   const [batchRows, setBatchRows] = useState(defaultRoles.map(role => ({ role, name: '', job: '' })));
@@ -109,7 +110,7 @@ export default function Setup() {
     if (!teamName.trim()) return;
     const latestBoss = getLatestBoss();
     if (latestBoss) {
-      addTeam({ name: teamName.trim(), bossId: latestBoss.id, players: [], celebrationMode });
+      addTeam({ name: teamName.trim(), bossId: latestBoss.id, players: [], celebrationMode, progressionMode });
     }
     setStep(4);
   };
@@ -285,6 +286,23 @@ export default function Setup() {
                 <HelpCircle size={14} className="text-slate-400 cursor-help" />
                 <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-60 p-2 bg-slate-800 border border-slate-600 text-xs text-slate-300 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
                   开启后，第一次到达新机制时可以免选人直接记录并伴随特效。该记录不计入个人犯错。在队伍设置中还可以调整“初见容错次数”，允许对同一个新机制进行多次初见记录（适用于全员秒杀无法一次看清机制的场景）。
+                </div>
+              </div>
+            </div>
+          </label>
+          <label className="flex items-center gap-2 mt-2 p-3 bg-slate-900/50 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+            <input 
+              type="checkbox" 
+              checked={progressionMode}
+              onChange={(e) => setProgressionMode(e.target.checked)}
+              className="w-4 h-4 rounded border-slate-600 text-blue-500 focus:ring-blue-500 bg-slate-800"
+            />
+            <div className="flex items-center gap-1.5 flex-1">
+              <span className="text-sm text-slate-200">仅进度记录模式</span>
+              <div className="relative group flex items-center">
+                <HelpCircle size={14} className="text-slate-400 cursor-help" />
+                <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-60 p-2 bg-slate-800 border border-slate-600 text-xs text-slate-300 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                  开启后，可以不选择任何犯错队员直接记录错误（数据将归属于“未指定队员”）。适用于纯粹记录队伍整体进度而不需要精确到个人分锅的场景。
                 </div>
               </div>
             </div>
