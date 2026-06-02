@@ -19,6 +19,8 @@ export default function Teams() {
   const [progressionMode, setProgressionMode] = useState(false);
   
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showDeleteConfirmModal, setShowDeleteConfirmModal] = useState(false);
+  const [deleteConfirmInput, setDeleteConfirmInput] = useState('');
   const [tempSettings, setTempSettings] = useState<{ name: string; bossId: string; dayResetTime: string; celebrationMode: boolean; progressionMode: boolean; errorLevels: string[]; celebrationAllowance: number }>({
     name: '',
     bossId: '',
@@ -307,13 +309,8 @@ export default function Teams() {
                       <Settings size={16} /> 队伍设置
                     </button>
                     <button onClick={() => {
-                      const input = prompt(`确定要解散队伍 "${activeTeam.name}" 吗？所有相关的犯错记录也将被一并删除！\n请输入队伍名称以确认解散：`);
-                      if (input === activeTeam.name) {
-                        deleteTeam(activeTeam.id);
-                        setActiveTeam('');
-                      } else if (input !== null) {
-                        alert('队伍名称输入错误，解散操作已取消。');
-                      }
+                      setDeleteConfirmInput('');
+                      setShowDeleteConfirmModal(true);
                     }} className="text-red-400 hover:text-red-300 text-sm flex items-center gap-1 px-2 py-1.5 rounded transition-colors">
                       <Trash2 size={16} /> 解散队伍
                     </button>
@@ -882,6 +879,61 @@ export default function Teams() {
                 className="w-full bg-blue-600 hover:bg-blue-500 text-white rounded px-4 py-2 font-medium flex items-center justify-center gap-2 transition-colors"
               >
                 <Save size={18} /> 保存设置
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Team Confirm Modal */}
+      {showDeleteConfirmModal && activeTeam && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-800 rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-700 flex flex-col">
+            <div className="p-4 border-b border-slate-700 flex justify-between items-center bg-slate-900/50">
+              <h3 className="font-bold text-red-400 flex items-center gap-2">解散队伍警告</h3>
+              <button onClick={() => setShowDeleteConfirmModal(false)} className="text-slate-400 hover:text-white transition-colors">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="p-4 overflow-y-auto space-y-4 max-h-[60vh]">
+              <p className="text-slate-300 text-sm">
+                确定要解散队伍 <span className="font-bold text-white select-all">{activeTeam.name}</span> 吗？所有相关的犯错记录也将被一并删除，且不可恢复！
+              </p>
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">
+                  请输入队伍名称以确认解散：
+                </label>
+                <input
+                  type="text"
+                  value={deleteConfirmInput}
+                  onChange={(e) => setDeleteConfirmInput(e.target.value)}
+                  className="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500 text-white"
+                  placeholder={activeTeam.name}
+                  autoFocus
+                />
+              </div>
+            </div>
+            
+            <div className="p-4 border-t border-slate-700 bg-slate-900/50 shrink-0 flex gap-3">
+              <button
+                onClick={() => setShowDeleteConfirmModal(false)}
+                className="flex-1 bg-slate-700 hover:bg-slate-600 text-white rounded px-4 py-2 font-medium transition-colors"
+              >
+                取消
+              </button>
+              <button
+                onClick={() => {
+                  if (deleteConfirmInput === activeTeam.name) {
+                    deleteTeam(activeTeam.id);
+                    setActiveTeam('');
+                    setShowDeleteConfirmModal(false);
+                  }
+                }}
+                disabled={deleteConfirmInput !== activeTeam.name}
+                className="flex-1 bg-red-600 hover:bg-red-500 disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-white rounded px-4 py-2 font-medium transition-colors flex justify-center items-center gap-2"
+              >
+                <Trash2 size={18} /> 确认解散
               </button>
             </div>
           </div>
