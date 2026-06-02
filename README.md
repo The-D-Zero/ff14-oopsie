@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# FF14 Oopsie (FF14 分锅器)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**FF14 Oopsie** 是一款专为《最终幻想14》高难度副本（如零式、绝境战）团队开荒设计的“分锅”与进度统计工具。它能帮助团队清晰地记录每一次团灭的原因、统计队员犯错次数、分析副本难点机制，并提供精美的数据可视化图表。
 
-Currently, two official plugins are available:
+本工具最初支持全纯前端运行（数据保存在浏览器 `localStorage` 中），也支持通过后端和 SQLite 数据库进行持久化部署。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎯 核心功能
 
-## React Compiler
+- **极简记录**：支持自定义副本、阶段（Part）和机制（Mechanic），一键记录谁在什么机制犯了什么错。
+- **初见庆祝模式**：到达新机制时提供专属庆祝特效，且支持设置“免责初见把数”，只推进进度不记个人黑锅。
+- **进度追踪**：全自动统计当前的开荒总把数（Pull）、每日最远进度、历史最远进度。
+- **数据可视化**：内置多维度的数据图表，包括：每日总把数趋势图、机制犯错率饼图、各队员犯错雷达图等。
+- **高度定制化**：支持设置队伍跨天时间（例如凌晨 4 点作为第二天）、自定义犯错等级（如：轻微、团灭、个人死亡）。
+- **数据安全**：支持一键导出和导入所有历史配置及数据记录为 JSON 文件，防丢失。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 部署指南
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+FF14 Oopsie 支持两种部署方式：纯本地开发运行，以及使用 Docker 进行云端/服务器部署。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 方式一：本地开发运行 (Node.js)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+如果您只需要在自己的电脑上运行，不需要多设备同步数据，这是最快的启动方式。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**环境依赖：** 
+- [Node.js](https://nodejs.org/) (建议 v18+)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. **克隆项目并安装依赖**
+   ```bash
+   git clone https://github.com/The-D66/ff14-oopsie.git
+   cd ff14-oopsie
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2. **启动前端开发服务器**
+   ```bash
+   npm run dev
+   ```
+   *此时工具会运行在 `http://localhost:5173`。默认模式下，所有数据都会直接保存在您浏览器的本地存储（localStorage）中。*
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+*(可选) 启动带数据库的 API 模式：*
+如果您想在本地使用 SQLite 数据库存储数据（防止清理浏览器缓存导致数据丢失），可以在项目根目录创建一个 `.env` 文件，写入 `VITE_STORAGE_MODE=api`，然后分别在两个终端窗口运行 `npm run server`（启动数据库后台，默认端口 3001）和 `npm run dev`（启动前端）。
+
+---
+
+### 方式二：使用 Docker 部署 (推荐服务器使用)
+
+Docker 部署会自动采用 **前后端一体化架构**，后端使用 SQLite 提供数据持久化存储，非常适合部署在个人服务器、NAS 或云主机上供整个固定队访问。
+
+**环境依赖：**
+- [Docker](https://www.docker.com/)
+
+1. **构建 Docker 镜像**
+   在项目根目录下运行：
+   ```bash
+   docker build -t ff14-oopsie .
+   ```
+
+2. **运行 Docker 容器**
+   为了防止容器重启后数据丢失，我们需要挂载一个本地目录到容器的 `/app/data` 目录中：
+   ```bash
+   # Linux/macOS
+   docker run -d \
+     -p 3001:3001 \
+     -v $(pwd)/data:/app/data \
+     --name ff14-oopsie-app \
+     ff14-oopsie
+   ```
+
+   *Windows PowerShell 用户：请将 `$(pwd)/data` 替换为绝对路径，如 `C:\ff14-oopsie\data`。*
+
+3. **访问应用**
+   启动成功后，打开浏览器访问服务器的 IP 地址加上 3001 端口：
+   `http://localhost:3001` (如果在服务器上则替换为服务器 IP)
+
+---
+
+## 💡 使用小贴士
+
+1. **多重犯错叠加**：在记录时，如果您发现同一把里有多人犯错，或者同一个人搞砸了连续两个机制，可以多选队员或机制，一次点击记录！
+2. **纯进度记录**：在队伍设置中开启“仅进度记录模式”后，可以在不选择任何队员的情况下点击“团灭”按钮。这会将错误记在“未指定队员”头上，非常适合用来记录诸如“DPS不足导致狂暴”等非个人失误的硬性团灭。
+3. **数据补录**：如果您在开荒中太专注忘记了点记录，可以在主界面的左下角找到“历史补录”开关，随时倒回到指定把数补录数据。
+
+## 📄 许可协议
+
+本项目基于 MIT 协议开源。欢迎开荒老哥们提出 Issue 或是贡献 PR，祝各位早日过本！
