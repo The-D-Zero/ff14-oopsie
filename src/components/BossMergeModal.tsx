@@ -97,7 +97,14 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
 
   const handleApply = () => {
     if (isNewBoss) {
-      importBossProfile(importedProfile);
+      let newName = importedProfile.name;
+      let counter = 1;
+      while (bossProfiles.some(b => b.name === newName)) {
+        newName = `${importedProfile.name} (${counter})`;
+        counter++;
+      }
+      const newProfile = { ...importedProfile, name: newName };
+      importBossProfile(newProfile);
       onClose();
       return;
     }
