@@ -48,6 +48,7 @@ export interface Mechanic {
   endTime: string;
   notes: string;
   errorPoints: ErrorPoint[];
+  exportPresetMapTo?: string;
 }
 
 export interface BossPart {
@@ -55,6 +56,7 @@ export interface BossPart {
   name: string;
   maxDuration: string;
   mechanics: Mechanic[];
+  exportPresetMapTo?: string;
 }
 
 export interface BossProfile {
@@ -120,10 +122,11 @@ export interface AppState {
   telemetryConsent: boolean;
 
   // Boss Actions
-  addBossProfile: (profile: Omit<BossProfile, 'id' | 'parts'>) => void;
+  addBossProfile: (profile: Partial<BossProfile>) => void;
   updateBossProfile: (id: string, profile: Partial<BossProfile>) => void;
-  deleteBossProfile: (id: string) => void;
   importBossProfile: (profile: BossProfile) => void;
+  mergeBossProfile: (targetBossId: string, mergedProfile: BossProfile) => void;
+  deleteBossProfile: (id: string) => void;
 
   // Boss Part Actions
   addBossPart: (bossId: string, partName: string) => void;
@@ -185,20 +188,22 @@ export const useAppStore = create<AppState>()(
 
       // --- Boss Profiles ---
       addBossProfile: (profile) => set((state) => ({
-        bossProfiles: [...state.bossProfiles, { ...profile, id: genId(), parts: [] }]
+        bossProfiles: [...state.bossProfiles, { ...profile, id: genId(), parts: profile.parts || [], name: profile.name || '未命名' } as BossProfile]
       })),
       updateBossProfile: (id, profile) => set((state) => ({
         bossProfiles: state.bossProfiles.map(p => p.id === id ? { ...p, ...profile } : p)
-      })),
-      deleteBossProfile: (id) => set((state) => ({
-        bossProfiles: state.bossProfiles.filter(p => p.id !== id)
       })),
       importBossProfile: (profile) => set((state) => {
         const exists = state.bossProfiles.find(p => p.id === profile.id);
         const newProfile = exists ? { ...profile, id: genId(), name: `${profile.name} (Imported)` } : profile;
         return { bossProfiles: [...state.bossProfiles, newProfile] };
       }),
-
+      mergeBossProfile: (targetBossId, mergedProfile) => set((state) => ({
+        bossProfiles: state.bossProfiles.map(b => b.id === targetBossId ? mergedProfile : b)
+      })),
+      deleteBossProfile: (id) => set((state) => ({
+        bossProfiles: state.bossProfiles.filter(p => p.id !== id)
+      })),
       // --- Boss Parts ---
       addBossPart: (bossId, partName) => set((state) => ({
         bossProfiles: state.bossProfiles.map(b => b.id === bossId ? {

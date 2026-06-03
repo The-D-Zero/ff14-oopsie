@@ -7,6 +7,7 @@ import { Plus, Trash2, GripVertical, ChevronDown, ChevronRight, Download, Upload
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { BossMergeModal } from '../components/BossMergeModal';
 
 function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId: string, mechanic: Mechanic }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: mechanic.id });
@@ -70,8 +71,20 @@ function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId
                 placeholder="例如：1:45"
               />
             </div>
+            <div>
+              <label className="text-xs text-slate-500 mb-1 flex items-center gap-1">
+                导出映射预设 <HintTooltip content="供副本创作者使用。导出分享给其他人时，指定该机制自动匹配原有副本的哪个机制名称。为空则默认按当前机制名称匹配。" />
+              </label>
+              <input
+                type="text"
+                value={mechanic.exportPresetMapTo || ''}
+                onChange={(e) => updateMechanic(bossId, partId, mechanic.id, { exportPresetMapTo: e.target.value })}
+                className="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm text-white focus:border-blue-500 focus:outline-none"
+                placeholder="匹配的旧机制名称"
+              />
+            </div>
           </div>
-          <button onClick={() => deleteMechanic(bossId, partId, mechanic.id)} className="text-red-400 hover:text-red-300 mt-5">
+          <button onClick={() => deleteMechanic(bossId, partId, mechanic.id)} className="text-red-400 hover:text-red-300 mt-5 shrink-0">
             <Trash2 size={16} />
           </button>
         </div>
@@ -150,13 +163,21 @@ function SortablePart({ part, bossId, isExpanded, togglePart }: { part: BossPart
               placeholder="阶段名称"
             />
           <div className="flex items-center gap-2 text-sm text-slate-400">
-            <span>限时:</span>
+            <HintTooltip content="导出映射预设：指定该阶段在其他人导入时，自动匹配原有副本的哪个阶段名称。" />
+            <input
+              type="text"
+              value={part.exportPresetMapTo || ''}
+              onChange={(e) => updateBossPart(bossId, part.id, { exportPresetMapTo: e.target.value })}
+              className="bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-24 focus:border-blue-500 focus:outline-none text-xs"
+              placeholder="映射旧阶段名"
+            />
+            <span className="ml-2">限时:</span>
             <input
               type="text"
               value={part.maxDuration || ''}
               onChange={(e) => updateBossPart(bossId, part.id, { maxDuration: e.target.value })}
               className="bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-20 focus:border-blue-500 focus:outline-none"
-              placeholder="可选 (e.g. 3:00)"
+              placeholder="例如 3:00"
             />
           </div>
         </div>
@@ -200,7 +221,7 @@ const X = ({ size = 24, className = "" }) => (
 );
 
 export default function Bosses() {
-  const { bossProfiles, addBossProfile, importBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
+  const { bossProfiles, addBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
   const [searchParams] = useSearchParams();
   const urlBossId = searchParams.get('bossId');
   const urlPartId = searchParams.get('partId');
@@ -208,6 +229,8 @@ export default function Bosses() {
   const [selectedBossId, setSelectedBossId] = useState<string>(urlBossId || '');
   const [newBossName, setNewBossName] = useState('');
   const [expandedPartId, setExpandedPartId] = useState<string | null>(urlPartId || 'auto');
+  
+  const [mergeProfilePayload, setMergeProfilePayload] = useState<BossProfile | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -260,8 +283,7 @@ export default function Bosses() {
       try {
         const profile = JSON.parse(event.target?.result as string) as BossProfile;
         if (profile.parts && Array.isArray(profile.parts)) {
-          importBossProfile(profile);
-          alert('副本模版导入成功！');
+          setMergeProfilePayload(profile);
         } else {
           alert('无效的副本模版文件！');
         }
@@ -366,6 +388,14 @@ export default function Bosses() {
           )}
         </div>
       </div>
+      
+      {mergeProfilePayload && (
+        <BossMergeModal 
+          importedProfile={mergeProfilePayload} 
+          onClose={() => setMergeProfilePayload(null)} 
+          initialTargetBossId={activeBoss?.id}
+        />
+      )}
     </div>
   );
 }
