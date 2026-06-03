@@ -7,6 +7,7 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSo
 import { CSS } from '@dnd-kit/utilities';
 import { useNavigate } from 'react-router-dom';
 import { getLogicalDate } from '../utils/date';
+import { getRoleColorClass } from '../utils/roles';
 import confetti from 'canvas-confetti';
 import { History, PartyPopper, Save } from 'lucide-react';
 import { Tooltip as HintTooltip } from '../components/Tooltip';
@@ -623,19 +624,10 @@ export default function Tracker() {
             const mech = part?.mechanics.find(mc => mc.id === m.mechanicId);
             const ep = mech?.errorPoints.find(e => e.id === m.errorPointId);
             
-            const getRoleColor = (role?: string) => {
-              if (!role) return 'text-slate-400';
-              const r = role.toUpperCase();
-              if (r === 'MT' || r === 'ST') return 'text-blue-400';
-              if (r === 'H1' || r === 'H2') return 'text-emerald-400';
-              if (r.startsWith('D')) return 'text-red-400';
-              return 'text-slate-400';
-            };
-            
             return (
               <div key={m.id} className="bg-slate-900 border border-slate-700 p-3 rounded flex justify-between items-center group transition-colors hover:border-slate-500">
                 <div className="flex items-center gap-4">
-                  <div className={`flex-shrink-0 w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold border border-slate-700 text-sm ${getRoleColor(p?.role)}`}>
+                  <div className={`flex-shrink-0 w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold border border-slate-700 text-sm ${getRoleColorClass(p?.role)}`}>
                     {p?.role || '?'}
                   </div>
                   <div>

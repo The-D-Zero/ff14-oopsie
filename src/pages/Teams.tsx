@@ -5,6 +5,7 @@ import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as
 import { Tooltip as HintTooltip } from '../components/Tooltip';
 import DateRangePicker from '../components/DateRangePicker';
 import { getLogicalDate } from '../utils/date';
+import { getRoleColorClass, getRoleChartColor } from '../utils/roles';
 
 const ROLES = ['MT', 'ST', 'H1', 'H2', 'D1', 'D2', 'D3', 'D4'];
 const COLORS = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
@@ -349,7 +350,7 @@ export default function Teams() {
                       ) : (
                         <>
                           <div className="flex justify-between items-start mb-2">
-                            <span className="font-bold text-blue-400">{p.role}</span>
+                            <span className={`font-bold ${getRoleColorClass(p.role)}`}>{p.role}</span>
                             <StatusBadge status={pStatus} />
                           </div>
                           <span className="text-sm font-medium">{p.name || ''}</span>
@@ -552,7 +553,7 @@ export default function Teams() {
                           />
                           <Legend layout="vertical" verticalAlign="middle" align="right" width={40} wrapperStyle={{ fontSize: '12px', paddingLeft: '5px' }} />
                           {activeTeam.players.map((p, index) => (
-                            <Bar key={p.id} dataKey={p.name || p.role} stackId="a" fill={COLORS[index % COLORS.length]} />
+                            <Bar key={p.id} dataKey={p.name || p.role} stackId="a" fill={getRoleChartColor(p.role, index)} />
                           ))}
                         </BarChart>
                       </ResponsiveContainer>
