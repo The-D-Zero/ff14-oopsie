@@ -1,6 +1,7 @@
 import dsr from './dsr.json';
 import fru from './fru.json';
 import top from './top.json';
+import umad from './umad.json';
 import type { BossProfile } from '../../store';
 
 export const builtinTemplates: { id: string; name: string; description: string; data: BossProfile }[] = [
@@ -21,5 +22,11 @@ export const builtinTemplates: { id: string; name: string; description: string; 
     name: '绝欧米茄 (TOP)',
     description: '绝欧米茄检验战内置预设',
     data: top as unknown as BossProfile,
+  },
+  {
+    id: 'umad',
+    name: '妖星乱舞绝境战 (UMAD)',
+    description: '妖星乱舞绝境战内置预设',
+    data: umad as unknown as BossProfile,
   }
 ];
