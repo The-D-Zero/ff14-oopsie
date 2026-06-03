@@ -632,7 +632,11 @@ export default function Tracker() {
                   <div>
                     <div className="font-medium text-slate-200 text-sm">
                       <span className="text-slate-400 mr-2">[第 {m.pullNumber} 把]</span>
-                      {p?.name || m.playerId} <span className="text-slate-500 mx-1">在</span> 
+                      {p?.name ? (
+                        <>{p.name} <span className="text-slate-500 mx-1">在</span></>
+                      ) : (
+                        <span className="text-slate-500 mr-1">在</span>
+                      )}
                       <span className="text-blue-400">{part?.name} - {mech?.shortName || mech?.officialName}</span> 
                       <span className="text-slate-500 mx-1">犯了错:</span> 
                       <span className="text-red-400 ml-1">{ep?.name || '未知错误点'}</span>
