@@ -1,7 +1,8 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import type { BossProfile, BossPart, Mechanic, MistakeMigration } from '../store';
 import { useAppStore } from '../store';
-import { X, ArrowRight, Save, ShieldAlert, CheckCircle2, Link as LinkIcon } from 'lucide-react';
+import { X, ArrowRight, Save, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { VisualMappingBoard } from './VisualMappingBoard';
 
 interface BossMergeModalProps {
   importedProfile: BossProfile;
@@ -17,140 +18,8 @@ interface MechMapping {
 interface PartMapping {
   newPart: BossPart;
   oldPartIds: string[];
+  trashedMechIds: string[];
   mechMappings: MechMapping[];
-}
-
-function getCenterCoordinates(element: HTMLElement, container: HTMLElement) {
-  const elRect = element.getBoundingClientRect();
-  const contRect = container.getBoundingClientRect();
-  return {
-    x: elRect.left - contRect.left + elRect.width / 2,
-    y: elRect.top - contRect.top + elRect.height / 2 + container.scrollTop
-  };
-}
-
-interface VisualMappingBoardProps<T, U> {
-  leftItems: T[];
-  rightItems: U[];
-  getLeftId: (item: T) => string;
-  getLeftName: (item: T) => string;
-  getRightId: (item: U) => string;
-  getRightName: (item: U) => string;
-  mappings: Array<{ rightId: string, leftIds: string[] }>;
-  onToggleMapping: (leftId: string, rightId: string) => void;
-  leftTitle: string;
-  rightTitle: string;
-}
-
-function VisualMappingBoard<T, U>({
-  leftItems, rightItems, getLeftId, getLeftName, getRightId, getRightName,
-  mappings, onToggleMapping, leftTitle, rightTitle
-}: VisualMappingBoardProps<T, U>) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [lines, setLines] = useState<Array<{ x1: number, y1: number, x2: number, y2: number, id: string }>>([]);
-  const [activeLeftId, setActiveLeftId] = useState<string | null>(null);
-
-  const leftRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const rightRefs = useRef<Record<string, HTMLDivElement | null>>({});
-
-  const updateLines = () => {
-    if (!containerRef.current) return;
-    const newLines = [];
-    for (const mapping of mappings) {
-      const rightNode = rightRefs.current[mapping.rightId];
-      if (!rightNode) continue;
-      const rightCenter = getCenterCoordinates(rightNode, containerRef.current);
-
-      for (const leftId of mapping.leftIds) {
-        const leftNode = leftRefs.current[leftId];
-        if (!leftNode) continue;
-        const leftCenter = getCenterCoordinates(leftNode, containerRef.current);
-
-        newLines.push({
-          x1: leftCenter.x + leftNode.offsetWidth / 2, // right edge of left node
-          y1: leftCenter.y,
-          x2: rightCenter.x - rightNode.offsetWidth / 2, // left edge of right node
-          y2: rightCenter.y,
-          id: `${leftId}-${mapping.rightId}`
-        });
-      }
-    }
-    setLines(newLines);
-  };
-
-  useEffect(() => {
-    updateLines();
-    window.addEventListener('resize', updateLines);
-    return () => window.removeEventListener('resize', updateLines);
-  }); // run after every render
-
-  const isLeftMapped = (leftId: string) => mappings.some(m => m.leftIds.includes(leftId));
-
-  return (
-    <div className="relative w-full h-[400px] bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar" ref={containerRef} onScroll={updateLines}>
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" style={{ minHeight: '100%' }}>
-        {lines.map(l => (
-          <path
-            key={l.id}
-            d={`M ${l.x1} ${l.y1} C ${(l.x1 + l.x2) / 2} ${l.y1}, ${(l.x1 + l.x2) / 2} ${l.y2}, ${l.x2} ${l.y2}`}
-            fill="none"
-            stroke="#3b82f6"
-            strokeWidth="2"
-            strokeDasharray="4 2"
-            className="opacity-70 animate-pulse"
-          />
-        ))}
-      </svg>
-      
-      <div className="flex justify-between min-h-full p-4 relative z-20">
-        {/* Left Column */}
-        <div className="w-5/12 flex flex-col gap-3">
-          <h3 className="text-slate-400 font-bold text-sm mb-2 text-center sticky top-0 bg-slate-900/90 py-2 backdrop-blur-sm">{leftTitle}</h3>
-          {leftItems.map(item => {
-            const id = getLeftId(item);
-            const isActive = activeLeftId === id;
-            const mapped = isLeftMapped(id);
-            return (
-              <div 
-                key={id}
-                ref={el => { leftRefs.current[id] = el; }}
-                onClick={() => setActiveLeftId(isActive ? null : id)}
-                className={`p-3 rounded border text-sm cursor-pointer transition-all ${isActive ? 'bg-blue-900/50 border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]' : mapped ? 'bg-slate-800 border-emerald-500/50 text-emerald-200' : 'bg-slate-800 border-slate-600 hover:border-blue-400'}`}
-              >
-                {getLeftName(item)}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Right Column */}
-        <div className="w-5/12 flex flex-col gap-3">
-          <h3 className="text-slate-400 font-bold text-sm mb-2 text-center sticky top-0 bg-slate-900/90 py-2 backdrop-blur-sm">{rightTitle}</h3>
-          {rightItems.map(item => {
-            const id = getRightId(item);
-            const mapping = mappings.find(m => m.rightId === id);
-            const isMapped = mapping && mapping.leftIds.length > 0;
-            return (
-              <div 
-                key={id}
-                ref={el => { rightRefs.current[id] = el; }}
-                onClick={() => {
-                  if (activeLeftId) {
-                    onToggleMapping(activeLeftId, id);
-                    setActiveLeftId(null);
-                  }
-                }}
-                className={`p-3 rounded border text-sm transition-all ${activeLeftId ? 'cursor-pointer hover:bg-blue-900/30 border-blue-400 border-dashed' : 'cursor-default'} ${isMapped ? 'bg-slate-800 border-emerald-500/50 text-emerald-200' : 'bg-slate-800 border-slate-600'}`}
-              >
-                {getRightName(item)}
-                {activeLeftId && <div className="text-xs text-blue-400 mt-1 flex items-center gap-1"><LinkIcon size={12}/> 点击以连接</div>}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }: BossMergeModalProps) {
@@ -161,6 +30,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
   const [targetBossId, setTargetBossId] = useState<string>(initialTargetBossId || (bossProfiles[0]?.id ?? ''));
 
   const [partMappings, setPartMappings] = useState<PartMapping[]>([]);
+  const [trashedPartIds, setTrashedPartIds] = useState<string[]>([]);
   const [activePartTabIndex, setActivePartTabIndex] = useState<number>(0);
 
   const targetBoss = useMemo(() => bossProfiles.find(b => b.id === targetBossId), [bossProfiles, targetBossId]);
@@ -183,6 +53,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
         pMappings.push({
           newPart: np,
           oldPartIds,
+          trashedMechIds: [],
           mechMappings: [] // will init in step 3 or when clicking
         });
       }
@@ -298,7 +169,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
         const op = targetBoss.parts.find(p => p.id === opId);
         if (op) {
           for (const om of op.mechanics) {
-            if (!mappedOldMechIds.has(om.id)) {
+            if (!mappedOldMechIds.has(om.id) && !pMap.trashedMechIds.includes(om.id)) {
               mergedMechanics.push(om); // Kept!
             }
           }
@@ -314,7 +185,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
 
     // Append unmapped old parts
     for (const op of targetBoss.parts) {
-      if (!mappedOldPartIds.has(op.id)) {
+      if (!mappedOldPartIds.has(op.id) && !trashedPartIds.includes(op.id)) {
         mergedParts.push(op); // Kept!
       }
     }
@@ -378,29 +249,45 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
       leftIds: pm.oldPartIds
     }));
 
-    const handleToggleMapping = (oldPartId: string, newPartId: string) => {
+    const handleMapToRight = (oldPartIds: string[], newPartId: string) => {
       setPartMappings(prev => {
         const next = [...prev];
-        
-        // Remove oldPartId from any existing mappings
+        for (const pm of next) {
+          pm.oldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
+        }
+        const targetPm = next.find(pm => pm.newPart.id === newPartId);
+        if (targetPm) targetPm.oldPartIds.push(...oldPartIds);
+        return next;
+      });
+      setTrashedPartIds(prev => prev.filter(id => !oldPartIds.includes(id)));
+    };
+
+    const handleMapToTrash = (oldPartIds: string[]) => {
+      setPartMappings(prev => {
+        const next = [...prev];
+        for (const pm of next) {
+          pm.oldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
+        }
+        return next;
+      });
+      setTrashedPartIds(prev => Array.from(new Set([...prev, ...oldPartIds])));
+    };
+
+    const handleUnlinkLeft = (oldPartId: string) => {
+      setPartMappings(prev => {
+        const next = [...prev];
         for (const pm of next) {
           pm.oldPartIds = pm.oldPartIds.filter(id => id !== oldPartId);
         }
-
-        // Add to the clicked newPart
-        const targetPm = next.find(pm => pm.newPart.id === newPartId);
-        if (targetPm) {
-          targetPm.oldPartIds.push(oldPartId);
-        }
-        
         return next;
       });
+      setTrashedPartIds(prev => prev.filter(id => id !== oldPartId));
     };
 
     return (
       <div className="space-y-4">
         <p className="text-sm text-slate-300">
-          <strong>操作提示：</strong>点击左侧的一个旧阶段（发光），然后点击右侧的一个新阶段即可将它们连线映射！支持将多个旧阶段映射到同一个新阶段。
+          <strong>操作提示：</strong>拖拽左侧的旧阶段，将其连线到右侧的新阶段。您可以在左侧空白处按住拖动以<strong>框选多个</strong>阶段一起拖拽！拖动到下方删除区则会标记为丢弃。
         </p>
         <VisualMappingBoard
           leftItems={targetBoss.parts}
@@ -410,11 +297,14 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
           getRightId={p => p.id}
           getRightName={p => p.name}
           mappings={boardMappings}
-          onToggleMapping={handleToggleMapping}
+          trashedLeftIds={trashedPartIds}
+          onMapToRight={handleMapToRight}
+          onMapToTrash={handleMapToTrash}
+          onUnlinkLeft={handleUnlinkLeft}
           leftTitle="您的旧阶段"
           rightTitle="导入的新阶段"
         />
-        <p className="text-xs text-slate-500 text-center">未被映射的旧阶段将被自动保留并追加至末尾。</p>
+        <p className="text-xs text-slate-500 text-center">任何未连线、也未丢弃的旧机制，将作为独立机制保留在末尾。</p>
       </div>
     );
   };
@@ -435,21 +325,40 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
       leftIds: mm.oldMechIds
     }));
 
-    const handleToggleMapping = (oldMechId: string, newMechId: string) => {
+    const handleMapToRight = (oldMechIds: string[], newMechId: string) => {
       setPartMappings(prev => {
         const next = [...prev];
         const pmap = next[activePartTabIndex];
-        
-        // Remove oldMechId from any mappings in this part
+        for (const mm of pmap.mechMappings) {
+          mm.oldMechIds = mm.oldMechIds.filter(id => !oldMechIds.includes(id));
+        }
+        const targetMm = pmap.mechMappings.find(mm => mm.newMech.id === newMechId);
+        if (targetMm) targetMm.oldMechIds.push(...oldMechIds);
+        pmap.trashedMechIds = pmap.trashedMechIds.filter(id => !oldMechIds.includes(id));
+        return next;
+      });
+    };
+
+    const handleMapToTrash = (oldMechIds: string[]) => {
+      setPartMappings(prev => {
+        const next = [...prev];
+        const pmap = next[activePartTabIndex];
+        for (const mm of pmap.mechMappings) {
+          mm.oldMechIds = mm.oldMechIds.filter(id => !oldMechIds.includes(id));
+        }
+        pmap.trashedMechIds = Array.from(new Set([...pmap.trashedMechIds, ...oldMechIds]));
+        return next;
+      });
+    };
+
+    const handleUnlinkLeft = (oldMechId: string) => {
+      setPartMappings(prev => {
+        const next = [...prev];
+        const pmap = next[activePartTabIndex];
         for (const mm of pmap.mechMappings) {
           mm.oldMechIds = mm.oldMechIds.filter(id => id !== oldMechId);
         }
-
-        // Add to clicked new mech
-        const targetMm = pmap.mechMappings.find(mm => mm.newMech.id === newMechId);
-        if (targetMm) {
-          targetMm.oldMechIds.push(oldMechId);
-        }
+        pmap.trashedMechIds = pmap.trashedMechIds.filter(id => id !== oldMechId);
         return next;
       });
     };
@@ -457,7 +366,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
     return (
       <div className="flex flex-col h-full space-y-4">
         <p className="text-sm text-slate-300">
-          现在请为每个阶段处理内部的机制映射。**同样支持多个旧机制合并为一个新机制！历史错误记录会自动迁移汇聚。**
+          现在请为每个阶段处理内部的机制映射。拖拽左侧的旧机制到右侧即可连线（支持框选多个）。拖入删除区将彻底丢弃该机制及其错误记录。
         </p>
 
         {/* Tabs */}
@@ -486,7 +395,10 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
               getRightId={m => m.id}
               getRightName={m => m.shortName}
               mappings={boardMappings}
-              onToggleMapping={handleToggleMapping}
+              trashedLeftIds={activePMap.trashedMechIds}
+              onMapToRight={handleMapToRight}
+              onMapToTrash={handleMapToTrash}
+              onUnlinkLeft={handleUnlinkLeft}
               leftTitle="当前阶段内旧机制"
               rightTitle="导入的新机制"
             />
