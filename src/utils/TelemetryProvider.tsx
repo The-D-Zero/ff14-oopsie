@@ -1,73 +1,75 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAppStore } from '../store';
 import { sendTelemetryEvent } from './telemetry';
 
 export default function TelemetryProvider({ children }: { children: React.ReactNode }) {
   const store = useAppStore();
+  const lastSentMistakesCount = useRef(0);
 
+  // 提取聚合数据
+  const getAggregatedStats = () => {
+    const { mistakes, teams, activeTeamId } = useAppStore.getState();
+    if (!activeTeamId) return null;
+
+    const teamMistakes = mistakes.filter(m => m.teamId === activeTeamId);
+    if (teamMistakes.length === 0) return null;
+
+    const team = teams.find(t => t.id === activeTeamId);
+    if (!team) return null;
+
+    // 找出犯错最多的机制
+    const mechanicCounts: Record<string, number> = {};
+    teamMistakes.forEach(m => {
+      if (m.mechanicId) {
+        mechanicCounts[m.mechanicId] = (mechanicCounts[m.mechanicId] || 0) + 1;
+      }
+    });
+    let worstMechanicId = '';
+    let maxCount = 0;
+    Object.entries(mechanicCounts).forEach(([mechId, count]) => {
+      if (count > maxCount) {
+        maxCount = count;
+        worstMechanicId = mechId;
+      }
+    });
+
+    return {
+      action: 'session_update',
+      bossId: team.bossId,
+      totalPulls: teamMistakes.length,
+      mechanicId: worstMechanicId,
+      mistakeCount: maxCount
+    };
+  };
+
+  // 发送机制 1：页面关闭时发送
   useEffect(() => {
-    // 只有用户同意时才会执行遥测
     if (!store.telemetryConsent) return;
 
-    // 提取聚合数据
-    // 我们仅收集：总团灭次数，最容易犯错的机制ID，不包含任何私人文本
-    const aggregatedStats = () => {
-      const { mistakes, teams } = useAppStore.getState();
-      const activeTeamId = useAppStore.getState().activeTeamId;
-      if (!activeTeamId) return null;
-
-      const teamMistakes = mistakes.filter(m => m.teamId === activeTeamId);
-      if (teamMistakes.length === 0) return null;
-
-      const team = teams.find(t => t.id === activeTeamId);
-      if (!team) return null;
-
-      // 找出犯错最多的机制
-      const mechanicCounts: Record<string, number> = {};
-      teamMistakes.forEach(m => {
-        if (m.mechanicId) {
-          mechanicCounts[m.mechanicId] = (mechanicCounts[m.mechanicId] || 0) + 1;
-        }
-      });
-      let worstMechanicId = '';
-      let maxCount = 0;
-      Object.entries(mechanicCounts).forEach(([mechId, count]) => {
-        if (count > maxCount) {
-          maxCount = count;
-          worstMechanicId = mechId;
-        }
-      });
-
-      return {
-        action: 'daily_summary',
-        bossId: team.bossId,
-        totalPulls: teamMistakes.length, // 用犯错数估算一下活跃度
-        mechanicId: worstMechanicId,
-        mistakeCount: maxCount
-      };
+    const handleBeforeUnload = () => {
+      const stats = getAggregatedStats();
+      if (stats) sendTelemetryEvent(stats);
     };
 
-    // 初始加载时延迟发送一次
-    const timeout = setTimeout(() => {
-      const stats = aggregatedStats();
-      if (stats) {
-        sendTelemetryEvent(stats);
-      }
-    }, 10000); // 等待10秒后再发送，避免阻挡渲染
-
-    // 每天定时发送一次 (24h)
-    const interval = setInterval(() => {
-      const stats = aggregatedStats();
-      if (stats) {
-        sendTelemetryEvent(stats);
-      }
-    }, 24 * 60 * 60 * 1000);
-
+    window.addEventListener('beforeunload', handleBeforeUnload);
     return () => {
-      clearTimeout(timeout);
-      clearInterval(interval);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
     };
-  }, [store.telemetryConsent]); // 依赖中仅包含 consent
+  }, [store.telemetryConsent]);
+
+  // 发送机制 2：每累积 50 次错误记录触发一次
+  useEffect(() => {
+    if (!store.telemetryConsent) return;
+    const currentMistakesCount = store.mistakes.length;
+    
+    if (currentMistakesCount > 0 && (currentMistakesCount - lastSentMistakesCount.current) >= 50) {
+      const stats = getAggregatedStats();
+      if (stats) {
+        sendTelemetryEvent(stats);
+        lastSentMistakesCount.current = currentMistakesCount;
+      }
+    }
+  }, [store.mistakes.length, store.telemetryConsent]);
 
   return <>{children}</>;
 }
