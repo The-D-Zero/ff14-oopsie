@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAppStore } from '../store';
 import { Settings as SettingsIcon, Save, Upload, AlertTriangle, Trash2, Activity, CheckCircle2 } from 'lucide-react';
+import JSZip from 'jszip';
 
 export default function Settings() {
   const store = useAppStore();
@@ -22,7 +23,7 @@ export default function Settings() {
     }, 5000);
   };
 
-  const handleExport = () => {
+  const handleExport = async (format: 'json' | 'zip') => {
     const data = {
       bossProfiles: store.bossProfiles,
       teams: store.teams,
@@ -30,19 +31,36 @@ export default function Settings() {
       mistakes: store.mistakes,
       progress: store.progress
     };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ff14oopsie_full_backup_${new Date().toISOString().split('T')[0]}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const jsonStr = JSON.stringify(data, null, 2);
+    
+    if (format === 'zip') {
+      const zip = new JSZip();
+      zip.file(`ff14oopsie_full_backup_${new Date().toISOString().split('T')[0]}.json`, jsonStr);
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ff14oopsie_full_backup_${new Date().toISOString().split('T')[0]}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ff14oopsie_full_backup_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   };
 
-  const handleImport = () => {
+  const processImportData = (jsonStr: string) => {
     try {
-      const data = JSON.parse(importStr);
+      const data = JSON.parse(jsonStr);
       if (data.bossProfiles && data.teams && data.mistakes) {
         if (confirm('警告：此操作将覆盖您当前的全部数据，且不可逆！确定要继续吗？')) {
           store.importData(data);
@@ -55,6 +73,37 @@ export default function Settings() {
     } catch (e) {
       setImportStatus('❌ 解析失败，请检查文本是否为有效的 JSON。');
     }
+  };
+
+  const handleImportText = () => {
+    processImportData(importStr);
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      let jsonStr = '';
+      if (file.name.endsWith('.zip')) {
+        const zip = new JSZip();
+        const loadedZip = await zip.loadAsync(file);
+        const jsonFile = Object.values(loadedZip.files).find(f => f.name.endsWith('.json') && !f.dir);
+        if (!jsonFile) {
+          setImportStatus('❌ 压缩包内未找到 .json 格式的备份文件！');
+          e.target.value = '';
+          return;
+        }
+        jsonStr = await jsonFile.async('string');
+      } else {
+        jsonStr = await file.text();
+      }
+      processImportData(jsonStr);
+    } catch (err) {
+      console.error(err);
+      setImportStatus('❌ 文件解析失败！请检查文件格式。');
+    }
+    e.target.value = '';
   };
 
   const handleClear = () => {
@@ -112,14 +161,22 @@ export default function Settings() {
             <Save size={20} /> 数据备份与导出
           </div>
           <p className="text-sm text-slate-400 mb-4">
-            将当前系统中所有的副本模板、队伍信息以及犯错记录全量导出为 JSON 文件。建议您定期备份。
+            将当前系统中所有的副本模板、队伍信息以及犯错记录全量导出为 JSON 或 ZIP 文件。建议您定期备份。
           </p>
-          <button 
-            onClick={handleExport}
-            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg py-3 flex items-center justify-center gap-2 font-medium transition-colors"
-          >
-            <Save size={18} /> 导出全量备份 JSON
-          </button>
+          <div className="flex flex-col gap-2">
+            <button 
+              onClick={() => handleExport('zip')}
+              className="w-full bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg py-3 flex items-center justify-center gap-2 font-medium transition-colors"
+            >
+              <Save size={18} /> 导出全量备份 (.zip)
+            </button>
+            <button 
+              onClick={() => handleExport('json')}
+              className="w-full bg-slate-700 hover:bg-slate-600 text-white rounded-lg py-2 flex items-center justify-center gap-2 text-sm font-medium transition-colors"
+            >
+              仅导出为 .json 文件
+            </button>
+          </div>
         </div>
 
         <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-sm flex flex-col gap-4">
@@ -127,8 +184,20 @@ export default function Settings() {
             <Upload size={20} /> 数据恢复与导入
           </div>
           <p className="text-sm text-slate-400 mb-2">
-            如果您有之前导出的 JSON 文件，可以用文本编辑器打开并粘贴在此处进行恢复。
+            您可以直接上传备份的 .zip 或 .json 文件，也可以将内容粘贴在下方。
           </p>
+          
+          <label className="w-full bg-slate-700 hover:bg-slate-600 text-white rounded-lg py-3 flex items-center justify-center gap-2 font-medium transition-colors cursor-pointer mb-2">
+            <Upload size={18} /> 选择备份文件 (.zip / .json)
+            <input type="file" accept=".json,.zip" onChange={handleImportFile} className="hidden" />
+          </label>
+
+          <div className="flex items-center gap-4 text-slate-500 text-sm py-2">
+            <div className="flex-1 h-px bg-slate-700"></div>
+            <span>或者粘贴文本</span>
+            <div className="flex-1 h-px bg-slate-700"></div>
+          </div>
+
           <textarea 
             value={importStr}
             onChange={e => setImportStr(e.target.value)}
@@ -136,11 +205,11 @@ export default function Settings() {
             placeholder="粘贴 JSON 数据..."
           ></textarea>
           <button 
-            onClick={handleImport}
+            onClick={handleImportText}
             disabled={!importStr.trim()}
             className="w-full bg-yellow-600 hover:bg-yellow-500 disabled:bg-slate-700 disabled:text-slate-500 text-white rounded-lg py-3 flex items-center justify-center gap-2 font-medium transition-colors"
           >
-            <Upload size={18} /> 确认导入并覆盖现有数据
+            <Upload size={18} /> 确认粘贴导入
           </button>
           {importStatus && <p className="text-sm text-center font-medium mt-2 text-white">{importStatus}</p>}
         </div>
