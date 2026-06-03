@@ -59,6 +59,12 @@ export interface BossPart {
   exportPresetMapTo?: string;
 }
 
+export interface MistakeMigration {
+  oldMechanicId: string;
+  newMechanicId: string;
+  newPartId: string;
+}
+
 export interface BossProfile {
   id: string;
   name: string;
@@ -125,7 +131,7 @@ export interface AppState {
   addBossProfile: (profile: Partial<BossProfile>) => void;
   updateBossProfile: (id: string, profile: Partial<BossProfile>) => void;
   importBossProfile: (profile: BossProfile) => void;
-  mergeBossProfile: (targetBossId: string, mergedProfile: BossProfile) => void;
+  mergeBossProfile: (targetBossId: string, mergedProfile: BossProfile, migrations?: MistakeMigration[]) => void;
   deleteBossProfile: (id: string) => void;
 
   // Boss Part Actions
@@ -198,9 +204,28 @@ export const useAppStore = create<AppState>()(
         const newProfile = exists ? { ...profile, id: genId(), name: `${profile.name} (Imported)` } : profile;
         return { bossProfiles: [...state.bossProfiles, newProfile] };
       }),
-      mergeBossProfile: (targetBossId, mergedProfile) => set((state) => ({
-        bossProfiles: state.bossProfiles.map(b => b.id === targetBossId ? mergedProfile : b)
-      })),
+      mergeBossProfile: (targetBossId, mergedProfile, migrations) => set((state) => {
+        let nextMistakes = state.mistakes;
+        if (migrations && migrations.length > 0) {
+          const matchingTeamIds = state.teams.filter(t => t.bossId === targetBossId).map(t => t.id);
+          nextMistakes = state.mistakes.map(m => {
+            if (!matchingTeamIds.includes(m.teamId)) return m;
+            const migration = migrations.find(mg => mg.oldMechanicId === m.mechanicId);
+            if (migration) {
+              return {
+                ...m,
+                mechanicId: migration.newMechanicId,
+                partId: migration.newPartId
+              };
+            }
+            return m;
+          });
+        }
+        return {
+          bossProfiles: state.bossProfiles.map(b => b.id === targetBossId ? mergedProfile : b),
+          mistakes: nextMistakes
+        };
+      }),
       deleteBossProfile: (id) => set((state) => ({
         bossProfiles: state.bossProfiles.filter(p => p.id !== id)
       })),
