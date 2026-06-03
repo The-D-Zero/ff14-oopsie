@@ -207,10 +207,12 @@ export function VisualMappingBoard<T, U>({
   const isLeftTrashed = (id: string) => trashedLeftIds.includes(id);
 
   return (
-    <div className="relative w-full flex-1 min-h-[300px] flex flex-col bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar select-none" ref={containerRef}>
-      {/* SVG Container wrapping the exact scrollHeight of the content */}
-      <div className="relative min-h-full flex flex-col">
-        <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
+    <div className="relative w-full flex-1 min-h-[300px] flex flex-col select-none border border-slate-700 rounded-lg overflow-hidden bg-slate-900">
+      {/* Scrollable Container */}
+      <div className="relative w-full h-full overflow-y-auto custom-scrollbar flex flex-col" ref={containerRef} onScroll={updateLines}>
+        {/* SVG Container wrapping the exact scrollHeight of the content */}
+        <div className="relative min-h-full flex flex-col">
+          <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
           {lines.map(l => (
             <path
               key={l.id}
@@ -256,7 +258,7 @@ export function VisualMappingBoard<T, U>({
           )}
         </svg>
         
-        <div className="flex flex-1 p-4 relative z-20 gap-8">
+        <div className="flex flex-1 p-4 relative z-20 gap-8 pb-16">
           {/* Left Column */}
           <div className="w-1/2 flex flex-col gap-3 min-h-[300px]" onMouseDown={handleColMouseDown} ref={leftColRef}>
             <h3 className="text-slate-400 font-bold text-sm mb-2 text-center sticky top-0 bg-slate-900/90 py-2 backdrop-blur-sm pointer-events-none">{leftTitle}</h3>
@@ -322,12 +324,13 @@ export function VisualMappingBoard<T, U>({
           </div>
         </div>
       </div>
+      </div>
       
       {/* Floating Trash Zone */}
       <div 
         data-trash-zone="true"
         ref={trashRef}
-        className={`sticky bottom-0 mx-4 mb-4 p-2 rounded-lg border-2 border-dashed flex items-center justify-center gap-2 transition-all z-30 shadow-xl backdrop-blur-md
+        className={`absolute bottom-4 left-4 right-4 p-2 rounded-lg border-2 border-dashed flex items-center justify-center gap-2 transition-all z-30 shadow-xl backdrop-blur-md
           ${isDraggingLine ? 'border-red-500 bg-red-900/40 text-red-400' : 'border-slate-600 bg-slate-800/90 text-slate-500'}
         `}
       >
