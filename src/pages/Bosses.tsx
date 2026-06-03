@@ -7,6 +7,8 @@ import { Plus, Trash2, GripVertical, ChevronDown, ChevronRight, Download, Upload
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { BossMergeModal } from '../components/BossMergeModal';
+import JSZip from 'jszip';
 
 function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId: string, mechanic: Mechanic }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: mechanic.id });
@@ -70,8 +72,20 @@ function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId
                 placeholder="例如：1:45"
               />
             </div>
+            <div>
+              <label className="text-xs text-slate-500 mb-1 flex items-center gap-1">
+                导出映射预设 <HintTooltip content="供副本创作者使用。导出分享给其他人时，指定该机制自动匹配原有副本的哪个机制名称。为空则默认按当前机制名称匹配。" />
+              </label>
+              <input
+                type="text"
+                value={mechanic.exportPresetMapTo || ''}
+                onChange={(e) => updateMechanic(bossId, partId, mechanic.id, { exportPresetMapTo: e.target.value })}
+                className="w-full bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm text-white focus:border-blue-500 focus:outline-none"
+                placeholder="匹配的旧机制名称"
+              />
+            </div>
           </div>
-          <button onClick={() => deleteMechanic(bossId, partId, mechanic.id)} className="text-red-400 hover:text-red-300 mt-5">
+          <button onClick={() => deleteMechanic(bossId, partId, mechanic.id)} className="text-red-400 hover:text-red-300 mt-5 shrink-0">
             <Trash2 size={16} />
           </button>
         </div>
@@ -150,13 +164,21 @@ function SortablePart({ part, bossId, isExpanded, togglePart }: { part: BossPart
               placeholder="阶段名称"
             />
           <div className="flex items-center gap-2 text-sm text-slate-400">
-            <span>限时:</span>
+            <HintTooltip content="导出映射预设：指定该阶段在其他人导入时，自动匹配原有副本的哪个阶段名称。" />
+            <input
+              type="text"
+              value={part.exportPresetMapTo || ''}
+              onChange={(e) => updateBossPart(bossId, part.id, { exportPresetMapTo: e.target.value })}
+              className="bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-24 focus:border-blue-500 focus:outline-none text-xs"
+              placeholder="映射旧阶段名"
+            />
+            <span className="ml-2">限时:</span>
             <input
               type="text"
               value={part.maxDuration || ''}
               onChange={(e) => updateBossPart(bossId, part.id, { maxDuration: e.target.value })}
               className="bg-slate-900 border border-slate-600 rounded px-2 py-0.5 w-20 focus:border-blue-500 focus:outline-none"
-              placeholder="可选 (e.g. 3:00)"
+              placeholder="例如 3:00"
             />
           </div>
         </div>
@@ -200,7 +222,7 @@ const X = ({ size = 24, className = "" }) => (
 );
 
 export default function Bosses() {
-  const { bossProfiles, addBossProfile, importBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
+  const { bossProfiles, addBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
   const [searchParams] = useSearchParams();
   const urlBossId = searchParams.get('bossId');
   const urlPartId = searchParams.get('partId');
@@ -208,6 +230,8 @@ export default function Bosses() {
   const [selectedBossId, setSelectedBossId] = useState<string>(urlBossId || '');
   const [newBossName, setNewBossName] = useState('');
   const [expandedPartId, setExpandedPartId] = useState<string | null>(urlPartId || 'auto');
+  
+  const [mergeProfilePayload, setMergeProfilePayload] = useState<BossProfile | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -241,35 +265,66 @@ export default function Bosses() {
     }
   }, [activeBoss, expandedPartId]);
 
-  const handleExport = () => {
+  const handleExport = async (format: 'json' | 'zip') => {
     if (!activeBoss) return;
-    const blob = new Blob([JSON.stringify(activeBoss, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ff14-boss-${activeBoss.name}-${new Date().getTime()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const jsonStr = JSON.stringify(activeBoss, null, 2);
+    
+    if (format === 'zip') {
+      const zip = new JSZip();
+      zip.file(`ff14-boss-${activeBoss.name}.json`, jsonStr);
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ff14-boss-${activeBoss.name}-${new Date().getTime()}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } else {
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ff14-boss-${activeBoss.name}-${new Date().getTime()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   };
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const profile = JSON.parse(event.target?.result as string) as BossProfile;
-        if (profile.parts && Array.isArray(profile.parts)) {
-          importBossProfile(profile);
-          alert('副本模版导入成功！');
-        } else {
-          alert('无效的副本模版文件！');
+
+    try {
+      let jsonStr = '';
+
+      if (file.name.endsWith('.zip')) {
+        const zip = new JSZip();
+        const loadedZip = await zip.loadAsync(file);
+        
+        // Find the first .json file
+        const jsonFile = Object.values(loadedZip.files).find(f => f.name.endsWith('.json') && !f.dir);
+        if (!jsonFile) {
+          alert('压缩包内未找到 .json 格式的副本文件！');
+          e.target.value = '';
+          return;
         }
-      } catch (err) {
-        alert('文件解析失败！');
+        
+        jsonStr = await jsonFile.async('string');
+      } else {
+        jsonStr = await file.text();
       }
-    };
-    reader.readAsText(file);
+
+      const profile = JSON.parse(jsonStr) as BossProfile;
+      if (profile.parts && Array.isArray(profile.parts)) {
+        setMergeProfilePayload(profile);
+      } else {
+        alert('无效的副本模版文件！');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('文件解析失败！请检查文件格式。');
+    }
+    
     e.target.value = ''; // Reset input
   };
 
@@ -282,7 +337,7 @@ export default function Bosses() {
         <div className="flex gap-3">
           <label className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 px-3 py-1.5 rounded cursor-pointer transition-colors text-sm">
             <Download size={16} /> 导入模版
-            <input type="file" accept=".json" onChange={handleImport} className="hidden" />
+            <input type="file" accept=".json,.zip" onChange={handleImport} className="hidden" />
           </label>
         </div>
       </div>
@@ -328,9 +383,19 @@ export default function Bosses() {
               <div className="flex justify-between items-center bg-slate-800 p-4 rounded-lg border border-slate-700 sticky top-0 z-20 shadow-sm">
                 <h2 className="text-xl font-bold">{activeBoss.name} - 阶段编辑</h2>
                 <div className="flex gap-2">
-                  <button onClick={handleExport} className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
-                    <Upload size={16} /> 导出副本模板 <HintTooltip content="将当前副本的所有阶段、机制和预设错因打包导出为 JSON 文件，可以分享给其他队伍直接一键导入。" />
-                  </button>
+                  <div className="relative group">
+                    <button className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
+                      <Upload size={16} /> 导出副本模板 <ChevronDown size={14} />
+                    </button>
+                    <div className="absolute right-0 top-full mt-1 w-48 bg-slate-800 border border-slate-700 rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-30 overflow-hidden">
+                      <button onClick={() => handleExport('zip')} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-blue-600 hover:text-white">
+                        导出为 .zip (推荐)
+                      </button>
+                      <button onClick={() => handleExport('json')} className="w-full text-left px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">
+                        导出为 .json
+                      </button>
+                    </div>
+                  </div>
                   <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 text-sm bg-slate-700 hover:bg-slate-600 text-white py-1 px-3 rounded transition-colors">
           <Plus size={16} /> 添加阶段
         </button>
@@ -366,6 +431,14 @@ export default function Bosses() {
           )}
         </div>
       </div>
+      
+      {mergeProfilePayload && (
+        <BossMergeModal 
+          importedProfile={mergeProfilePayload} 
+          onClose={() => setMergeProfilePayload(null)} 
+          initialTargetBossId={activeBoss?.id}
+        />
+      )}
     </div>
   );
 }

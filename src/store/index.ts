@@ -48,6 +48,7 @@ export interface Mechanic {
   endTime: string;
   notes: string;
   errorPoints: ErrorPoint[];
+  exportPresetMapTo?: string;
 }
 
 export interface BossPart {
@@ -55,6 +56,13 @@ export interface BossPart {
   name: string;
   maxDuration: string;
   mechanics: Mechanic[];
+  exportPresetMapTo?: string;
+}
+
+export interface MistakeMigration {
+  oldMechanicId: string;
+  newMechanicId: string;
+  newPartId: string;
 }
 
 export interface BossProfile {
@@ -120,10 +128,11 @@ export interface AppState {
   telemetryConsent: boolean;
 
   // Boss Actions
-  addBossProfile: (profile: Omit<BossProfile, 'id' | 'parts'>) => void;
+  addBossProfile: (profile: Partial<BossProfile>) => void;
   updateBossProfile: (id: string, profile: Partial<BossProfile>) => void;
-  deleteBossProfile: (id: string) => void;
   importBossProfile: (profile: BossProfile) => void;
+  mergeBossProfile: (targetBossId: string, mergedProfile: BossProfile, migrations?: MistakeMigration[]) => void;
+  deleteBossProfile: (id: string) => void;
 
   // Boss Part Actions
   addBossPart: (bossId: string, partName: string) => void;
@@ -185,20 +194,41 @@ export const useAppStore = create<AppState>()(
 
       // --- Boss Profiles ---
       addBossProfile: (profile) => set((state) => ({
-        bossProfiles: [...state.bossProfiles, { ...profile, id: genId(), parts: [] }]
+        bossProfiles: [...state.bossProfiles, { ...profile, id: genId(), parts: profile.parts || [], name: profile.name || '未命名' } as BossProfile]
       })),
       updateBossProfile: (id, profile) => set((state) => ({
         bossProfiles: state.bossProfiles.map(p => p.id === id ? { ...p, ...profile } : p)
-      })),
-      deleteBossProfile: (id) => set((state) => ({
-        bossProfiles: state.bossProfiles.filter(p => p.id !== id)
       })),
       importBossProfile: (profile) => set((state) => {
         const exists = state.bossProfiles.find(p => p.id === profile.id);
         const newProfile = exists ? { ...profile, id: genId(), name: `${profile.name} (Imported)` } : profile;
         return { bossProfiles: [...state.bossProfiles, newProfile] };
       }),
-
+      mergeBossProfile: (targetBossId, mergedProfile, migrations) => set((state) => {
+        let nextMistakes = state.mistakes;
+        if (migrations && migrations.length > 0) {
+          const matchingTeamIds = state.teams.filter(t => t.bossId === targetBossId).map(t => t.id);
+          nextMistakes = state.mistakes.map(m => {
+            if (!matchingTeamIds.includes(m.teamId)) return m;
+            const migration = migrations.find(mg => mg.oldMechanicId === m.mechanicId);
+            if (migration) {
+              return {
+                ...m,
+                mechanicId: migration.newMechanicId,
+                partId: migration.newPartId
+              };
+            }
+            return m;
+          });
+        }
+        return {
+          bossProfiles: state.bossProfiles.map(b => b.id === targetBossId ? mergedProfile : b),
+          mistakes: nextMistakes
+        };
+      }),
+      deleteBossProfile: (id) => set((state) => ({
+        bossProfiles: state.bossProfiles.filter(p => p.id !== id)
+      })),
       // --- Boss Parts ---
       addBossPart: (bossId, partName) => set((state) => ({
         bossProfiles: state.bossProfiles.map(b => b.id === bossId ? {

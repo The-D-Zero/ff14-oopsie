@@ -7,6 +7,7 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSo
 import { CSS } from '@dnd-kit/utilities';
 import { useNavigate } from 'react-router-dom';
 import { getLogicalDate } from '../utils/date';
+import { getRoleColorClass } from '../utils/roles';
 import confetti from 'canvas-confetti';
 import { History, PartyPopper, Save } from 'lucide-react';
 import { Tooltip as HintTooltip } from '../components/Tooltip';
@@ -626,13 +627,17 @@ export default function Tracker() {
             return (
               <div key={m.id} className="bg-slate-900 border border-slate-700 p-3 rounded flex justify-between items-center group transition-colors hover:border-slate-500">
                 <div className="flex items-center gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold text-red-400 border border-slate-700 text-sm">
+                  <div className={`flex-shrink-0 w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center font-bold border border-slate-700 text-sm ${getRoleColorClass(p?.role)}`}>
                     {p?.role || '?'}
                   </div>
                   <div>
                     <div className="font-medium text-slate-200 text-sm">
                       <span className="text-slate-400 mr-2">[第 {m.pullNumber} 把]</span>
-                      {p?.name || m.playerId} <span className="text-slate-500 mx-1">在</span> 
+                      {p?.name ? (
+                        <>{p.name} <span className="text-slate-500 mx-1">在</span></>
+                      ) : (
+                        <span className="text-slate-500 mr-1">在</span>
+                      )}
                       <span className="text-blue-400">{part?.name} - {mech?.shortName || mech?.officialName}</span> 
                       <span className="text-slate-500 mx-1">犯了错:</span> 
                       <span className="text-red-400 ml-1">{ep?.name || '未知错误点'}</span>

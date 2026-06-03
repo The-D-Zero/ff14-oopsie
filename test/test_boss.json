@@ -1,0 +1,37 @@
+{
+  "id": "boss-kefka-test",
+  "name": "测试副本：神拳痕大魔王",
+  "parts": [
+    {
+      "id": "part-1",
+      "name": "P1",
+      "maxDuration": "",
+      "mechanics": [
+        { "id": "m1", "shortName": "恶狠狠毁荡", "officialName": "恶狠狠毁荡", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep1", "name": "机制错", "isDeleted": false }] },
+        { "id": "m2", "shortName": "恶狠狠毁荡2", "officialName": "恶狠狠毁荡", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep2", "name": "机制错", "isDeleted": false }] },
+        { "id": "m3", "shortName": "众神之像", "officialName": "众神之像", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep3", "name": "机制错", "isDeleted": false }] },
+        { "id": "m4", "shortName": "呼啦啦爆炎", "officialName": "呼啦啦爆炎", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep4", "name": "机制错", "isDeleted": false }] },
+        { "id": "m5", "shortName": "波动炮", "officialName": "波动炮", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep5", "name": "机制错", "isDeleted": false }] },
+        { "id": "m6", "shortName": "爆炸", "officialName": "爆炸", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep6", "name": "机制错", "isDeleted": false }] },
+        { "id": "m7", "shortName": "制裁之光", "officialName": "制裁之光", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep7", "name": "机制错", "isDeleted": false }] },
+        { "id": "m8", "shortName": "超驱动1", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep8", "name": "机制错", "isDeleted": false }] },
+        { "id": "m9", "shortName": "超驱动2", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep9", "name": "机制错", "isDeleted": false }] },
+        { "id": "m10", "shortName": "超驱动3", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep10", "name": "机制错", "isDeleted": false }] },
+        { "id": "m11", "shortName": "众神之像2", "officialName": "众神之像", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep11", "name": "机制错", "isDeleted": false }] },
+        { "id": "m12", "shortName": "重力弹", "officialName": "重力弹", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep12", "name": "机制错", "isDeleted": false }] },
+        { "id": "m13", "shortName": "岩石弹", "officialName": "岩石弹", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep13", "name": "机制错", "isDeleted": false }] },
+        { "id": "m14", "shortName": "恶狠狠毁荡3", "officialName": "恶狠狠毁荡", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep14", "name": "机制错", "isDeleted": false }] },
+        { "id": "m15", "shortName": "恶狠狠毁荡4", "officialName": "恶狠狠毁荡", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep15", "name": "机制错", "isDeleted": false }] },
+        { "id": "m16", "shortName": "重力弹2", "officialName": "重力弹", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep16", "name": "机制错", "isDeleted": false }] },
+        { "id": "m17", "shortName": "岩石弹2", "officialName": "岩石弹", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep17", "name": "机制错", "isDeleted": false }] },
+        { "id": "m18", "shortName": "制裁之光2", "officialName": "制裁之光", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep18", "name": "机制错", "isDeleted": false }] },
+        { "id": "m19", "shortName": "超驱动4", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep19", "name": "机制错", "isDeleted": false }] },
+        { "id": "m20", "shortName": "超驱动5", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep20", "name": "机制错", "isDeleted": false }] },
+        { "id": "m21", "shortName": "超驱动6", "officialName": "超驱动", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep21", "name": "机制错", "isDeleted": false }] },
+        { "id": "m22", "shortName": "众神之像3", "officialName": "众神之像", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep22", "name": "机制错", "isDeleted": false }] },
+        { "id": "m23", "shortName": "睡魔+圣母", "officialName": "睡魔的神气+圣母的神气", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep23", "name": "机制错", "isDeleted": false }] },
+        { "id": "m24", "shortName": "呼啦啦爆炎2", "officialName": "呼啦啦爆炎", "startTime": "", "endTime": "", "notes": "", "errorPoints": [{ "id": "ep24", "name": "机制错", "isDeleted": false }] }
+      ]
+    }
+  ]
+}

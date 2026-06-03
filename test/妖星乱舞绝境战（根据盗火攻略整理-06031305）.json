@@ -1,0 +1,131 @@
+{
+  "id": "boss-kefka-ultimate",
+  "name": "妖星乱舞绝境战（根据盗火攻略整理-06031305）",
+  "parts": [
+    {
+      "id": "part-1",
+      "name": "P1",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "恶狠狠毁荡",
+          "officialName": "恶狠狠毁荡",
+          "startTime": "",
+          "endTime": "",
+          "notes": "1仇、2仇各120°扇形死刑，需换T",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep1-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep1-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "众神之像1",
+          "officialName": "众神之像",
+          "startTime": "",
+          "endTime": "",
+          "notes": "包含：神像连线击退、真假冰火魔法（玄乎乎魔法）。注意分组与站位。",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep2-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "连环环陷阱",
+          "officialName": "连环环陷阱",
+          "startTime": "",
+          "endTime": "",
+          "notes": "包含：波动炮（直线AOE）、踩塔、紫点名击飞（小旋风）、真假冰雷判定。",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep3-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep3-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "制裁之光1",
+          "officialName": "制裁之光",
+          "startTime": "",
+          "endTime": "",
+          "notes": "AOE + 1仇无读条死刑*3",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep4-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep4-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "众神之像2",
+          "officialName": "众神之像",
+          "startTime": "",
+          "endTime": "",
+          "notes": "包含：第一轮黑泥/落石连线判定、真假冰扇形（扩大大冰封）。",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep5-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep5-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "恶狠狠毁荡(二运)",
+          "officialName": "恶狠狠毁荡",
+          "startTime": "",
+          "endTime": "",
+          "notes": "包含：双T死刑、神像半场刀、第二轮黑泥/落石判定。",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep6-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep6-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "制裁之光2",
+          "officialName": "制裁之光",
+          "startTime": "",
+          "endTime": "",
+          "notes": "AOE + 超驱动（无读条圆形AOE死刑*3）",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep7-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep7-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m8",
+          "shortName": "众神之像3",
+          "officialName": "众神之像",
+          "startTime": "",
+          "endTime": "",
+          "notes": "包含：刷啦啦传送（箭头放置）、睡眠/魅惑、真假火+真假雷+神像视线同时判定。可使用逃课法。",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep8-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep8-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m9",
+          "shortName": "狂暴",
+          "officialName": "狂暴",
+          "startTime": "",
+          "endTime": "",
+          "notes": "3下平A后狂暴，需打至15%以下转P2",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            { "id": "ep9-1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep9-2", "name": "减伤错误", "isDeleted": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
