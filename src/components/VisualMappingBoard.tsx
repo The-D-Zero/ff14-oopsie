@@ -139,7 +139,8 @@ export function VisualMappingBoard<T, U>({
       if (isDraggingLine) {
         // Find drop target
         const dropEl = document.elementFromPoint(e.clientX, e.clientY);
-        const rightId = dropEl?.getAttribute('data-right-id');
+        const rightBox = dropEl?.closest('[data-right-id]');
+        const rightId = rightBox?.getAttribute('data-right-id');
         const isTrash = dropEl?.closest('[data-trash-zone]');
 
         if (rightId) {

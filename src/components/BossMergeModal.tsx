@@ -79,12 +79,12 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
           const mappedOldMechIds = new Set<string>();
 
           for (const nm of currentPMap.newPart.mechanics) {
-            let matchedOld = oldMechs.find(om => nm.exportPresetMapTo && om.shortName === nm.exportPresetMapTo && !mappedOldMechIds.has(om.id));
-            if (!matchedOld) {
-              matchedOld = oldMechs.find(om => om.shortName === nm.shortName && !mappedOldMechIds.has(om.id));
+            let matchedOlds = oldMechs.filter(om => nm.exportPresetMapTo && om.shortName === nm.exportPresetMapTo && !mappedOldMechIds.has(om.id));
+            if (matchedOlds.length === 0) {
+              matchedOlds = oldMechs.filter(om => om.shortName === nm.shortName && !mappedOldMechIds.has(om.id));
             }
-            const oldMechIds = matchedOld ? [matchedOld.id] : [];
-            if (matchedOld) mappedOldMechIds.add(matchedOld.id);
+            const oldMechIds = matchedOlds.map(om => om.id);
+            oldMechIds.forEach(id => mappedOldMechIds.add(id));
             mMappings.push({ newMech: nm, oldMechIds });
           }
           currentPMap.mechMappings = mMappings;
@@ -251,35 +251,61 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
 
     const handleMapToRight = (oldPartIds: string[], newPartId: string) => {
       setPartMappings(prev => {
-        const next = [...prev];
-        for (const pm of next) {
-          pm.oldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
-        }
-        const targetPm = next.find(pm => pm.newPart.id === newPartId);
-        if (targetPm) targetPm.oldPartIds.push(...oldPartIds);
-        return next;
+        return prev.map(pm => {
+          let newOldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
+          let changed = pm.oldPartIds.length !== newOldPartIds.length;
+          
+          if (pm.newPart.id === newPartId) {
+            newOldPartIds = [...newOldPartIds, ...oldPartIds];
+            changed = true;
+          }
+
+          if (changed) {
+            return {
+              ...pm,
+              oldPartIds: newOldPartIds,
+              mechMappings: [], // Reset mech mappings because source parts changed
+              trashedMechIds: []
+            };
+          }
+          return pm;
+        });
       });
       setTrashedPartIds(prev => prev.filter(id => !oldPartIds.includes(id)));
     };
 
     const handleMapToTrash = (oldPartIds: string[]) => {
       setPartMappings(prev => {
-        const next = [...prev];
-        for (const pm of next) {
-          pm.oldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
-        }
-        return next;
+        return prev.map(pm => {
+          const newOldPartIds = pm.oldPartIds.filter(id => !oldPartIds.includes(id));
+          if (pm.oldPartIds.length !== newOldPartIds.length) {
+            return {
+              ...pm,
+              oldPartIds: newOldPartIds,
+              mechMappings: [],
+              trashedMechIds: []
+            };
+          }
+          return pm;
+        });
       });
       setTrashedPartIds(prev => Array.from(new Set([...prev, ...oldPartIds])));
     };
 
     const handleUnlinkLeft = (oldPartId: string) => {
       setPartMappings(prev => {
-        const next = [...prev];
-        for (const pm of next) {
-          pm.oldPartIds = pm.oldPartIds.filter(id => id !== oldPartId);
-        }
-        return next;
+        return prev.map(pm => {
+          const newOldPartIds = pm.oldPartIds.filter(id => id !== oldPartId);
+          if (pm.oldPartIds.length !== newOldPartIds.length) {
+            return {
+              ...pm,
+              oldPartIds: newOldPartIds,
+              mechMappings: [],
+              trashedMechIds: []
+            };
+          }
+          return pm;
+        });
       });
       setTrashedPartIds(prev => prev.filter(id => id !== oldPartId));
     };
