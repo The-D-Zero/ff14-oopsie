@@ -188,6 +188,11 @@ export function VisualMappingBoard<T, U>({
   };
 
   const handleColMouseDown = (e: ReactMouseEvent) => {
+    if (e.button !== 0) return; // Only left click
+    
+    // If clicking on a child element that is draggable/clickable, we shouldn't start marquee.
+    // Wait, the inner elements have e.stopPropagation() in handleLeftMouseDown, so this only runs on the column background.
+    
     if (!containerRef.current) return;
     const contRect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - contRect.left;
@@ -202,7 +207,7 @@ export function VisualMappingBoard<T, U>({
   const isLeftTrashed = (id: string) => trashedLeftIds.includes(id);
 
   return (
-    <div className="relative w-full h-[400px] bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar" ref={containerRef}>
+    <div className="relative w-full h-[400px] bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar select-none" ref={containerRef}>
       {/* SVG Container wrapping the exact scrollHeight of the content */}
       <div className="relative min-h-full flex flex-col">
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">

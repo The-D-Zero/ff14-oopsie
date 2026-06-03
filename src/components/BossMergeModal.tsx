@@ -441,7 +441,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700 shadow-2xl rounded-xl w-full max-w-4xl flex flex-col h-[90vh]">
+      <div className="bg-slate-900 border border-slate-700 shadow-2xl rounded-xl w-full max-w-6xl flex flex-col h-[90vh]">
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b border-slate-700 bg-slate-800/50 shrink-0">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
