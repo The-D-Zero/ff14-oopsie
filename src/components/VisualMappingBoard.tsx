@@ -209,9 +209,9 @@ export function VisualMappingBoard<T, U>({
   return (
     <div className="relative w-full flex-1 min-h-[300px] flex flex-col select-none border border-slate-700 rounded-lg overflow-hidden bg-slate-900">
       {/* Scrollable Container */}
-      <div className="relative w-full h-full overflow-y-auto custom-scrollbar flex flex-col" ref={containerRef} onScroll={updateLines}>
+      <div className="relative w-full h-full overflow-y-auto custom-scrollbar block" ref={containerRef} onScroll={updateLines}>
         {/* SVG Container wrapping the exact scrollHeight of the content */}
-        <div className="relative min-h-full flex flex-col">
+        <div className="relative min-h-full block">
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
           {lines.map(l => (
             <path
@@ -258,7 +258,7 @@ export function VisualMappingBoard<T, U>({
           )}
         </svg>
         
-        <div className="flex flex-1 p-4 relative z-20 gap-8 pb-16">
+        <div className="flex p-4 relative z-20 gap-8 pb-20">
           {/* Left Column */}
           <div className="w-1/2 flex flex-col gap-3 min-h-[300px]" onMouseDown={handleColMouseDown} ref={leftColRef}>
             <h3 className="text-slate-400 font-bold text-sm mb-2 text-center sticky top-0 bg-slate-900/90 py-2 backdrop-blur-sm pointer-events-none">{leftTitle}</h3>
