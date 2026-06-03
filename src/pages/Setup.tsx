@@ -158,7 +158,14 @@ export default function Setup() {
 
   const handleLoadBuiltinTemplate = (profile: BossProfile) => {
     // 拷贝并生成新ID以防冲突
-    const newProfile = { ...profile, id: crypto.randomUUID() };
+    let newName = profile.name;
+    let counter = 1;
+    while (bossProfiles.some(b => b.name === newName)) {
+      newName = `${profile.name} (${counter})`;
+      counter++;
+    }
+
+    const newProfile = { ...profile, id: crypto.randomUUID(), name: newName };
     importBossProfile(newProfile);
     setStep(3);
   };

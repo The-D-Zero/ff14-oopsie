@@ -331,16 +331,16 @@ export default function Bosses() {
 
   const handleLoadBuiltinTemplate = (profile: BossProfile) => {
     // 拷贝并生成新ID以防冲突
-    const newProfile = { ...profile, id: crypto.randomUUID() };
-    
-    // 如果已经存在同名副本，触发合并模式
-    const existingBoss = bossProfiles.find(b => b.name === newProfile.name);
-    if (existingBoss) {
-      setMergeProfilePayload(newProfile);
-    } else {
-      importBossProfile(newProfile);
-      setSelectedBossId(newProfile.id);
+    let newName = profile.name;
+    let counter = 1;
+    while (bossProfiles.some(b => b.name === newName)) {
+      newName = `${profile.name} (${counter})`;
+      counter++;
     }
+
+    const newProfile = { ...profile, id: crypto.randomUUID(), name: newName };
+    importBossProfile(newProfile);
+    setSelectedBossId(newProfile.id);
   };
 
   return (
