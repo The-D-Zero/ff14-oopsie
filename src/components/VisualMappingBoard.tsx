@@ -207,7 +207,7 @@ export function VisualMappingBoard<T, U>({
   const isLeftTrashed = (id: string) => trashedLeftIds.includes(id);
 
   return (
-    <div className="relative w-full h-[400px] bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar select-none" ref={containerRef}>
+    <div className="relative w-full flex-1 min-h-[300px] flex flex-col bg-slate-900 border border-slate-700 rounded-lg overflow-auto custom-scrollbar select-none" ref={containerRef}>
       {/* SVG Container wrapping the exact scrollHeight of the content */}
       <div className="relative min-h-full flex flex-col">
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
@@ -327,13 +327,12 @@ export function VisualMappingBoard<T, U>({
       <div 
         data-trash-zone="true"
         ref={trashRef}
-        className={`sticky bottom-0 mx-4 mb-4 p-4 rounded-xl border-2 border-dashed flex flex-col items-center justify-center transition-all z-30 shadow-2xl backdrop-blur-md
-          ${isDraggingLine ? 'border-red-500 bg-red-900/30 text-red-400' : 'border-slate-600 bg-slate-800/80 text-slate-500'}
+        className={`sticky bottom-0 mx-4 mb-4 p-2 rounded-lg border-2 border-dashed flex items-center justify-center gap-2 transition-all z-30 shadow-xl backdrop-blur-md
+          ${isDraggingLine ? 'border-red-500 bg-red-900/40 text-red-400' : 'border-slate-600 bg-slate-800/90 text-slate-500'}
         `}
       >
-        <Trash2 size={24} className="mb-1" />
-        <span className="font-bold">删除区</span>
-        <span className="text-xs opacity-70">拖动到此处以丢弃</span>
+        <Trash2 size={18} />
+        <span className="font-bold text-sm">拖动至此处删除</span>
       </div>
     </div>
   );

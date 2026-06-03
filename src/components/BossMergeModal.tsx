@@ -311,9 +311,9 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
     };
 
     return (
-      <div className="space-y-4">
-        <p className="text-sm text-slate-300">
-          <strong>操作提示：</strong>拖拽左侧的旧阶段，将其连线到右侧的新阶段。您可以在左侧空白处按住拖动以<strong>框选多个</strong>阶段一起拖拽！拖动到下方删除区则会标记为丢弃。
+      <div className="flex flex-col flex-1 min-h-0 space-y-4">
+        <p className="text-sm text-slate-300 shrink-0">
+          <strong>操作提示：</strong>拖拽左侧的旧阶段连线到右侧新阶段。左侧空白处拖动可<strong>框选多个</strong>。拖动到下方删除区则会丢弃。（未操作的旧阶段将自动追加保留）
         </p>
         <VisualMappingBoard
           leftItems={targetBoss.parts}
@@ -330,7 +330,6 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
           leftTitle="您的旧阶段"
           rightTitle="导入的新阶段"
         />
-        <p className="text-xs text-slate-500 text-center">任何未连线、也未丢弃的旧机制，将作为独立机制保留在末尾。</p>
       </div>
     );
   };
@@ -390,13 +389,13 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
     };
 
     return (
-      <div className="flex flex-col h-full space-y-4">
-        <p className="text-sm text-slate-300">
-          现在请为每个阶段处理内部的机制映射。拖拽左侧的旧机制到右侧即可连线（支持框选多个）。拖入删除区将彻底丢弃该机制及其错误记录。
+      <div className="flex flex-col flex-1 min-h-0 space-y-4">
+        <p className="text-sm text-slate-300 shrink-0">
+          为每个阶段处理内部的机制映射。拖拽左侧旧机制到右侧即可连线（支持框选）。拖入删除区将彻底丢弃该机制及其错误记录。（未连线的将自动保留）
         </p>
 
         {/* Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-700 custom-scrollbar">
+        <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-700 custom-scrollbar shrink-0">
           {partMappings.map((pMap, idx) => (
             <button
               key={pMap.newPart.id}
@@ -411,30 +410,27 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
         </div>
 
         {/* Tab Content */}
-        <div className="flex-1 space-y-4">
-          {oldMechs.length > 0 ? (
-            <VisualMappingBoard
-              leftItems={oldMechs}
-              rightItems={activePMap.newPart.mechanics}
-              getLeftId={m => m.id}
-              getLeftName={m => m.shortName}
-              getRightId={m => m.id}
-              getRightName={m => m.shortName}
-              mappings={boardMappings}
-              trashedLeftIds={activePMap.trashedMechIds}
-              onMapToRight={handleMapToRight}
-              onMapToTrash={handleMapToTrash}
-              onUnlinkLeft={handleUnlinkLeft}
-              leftTitle="当前阶段内旧机制"
-              rightTitle="导入的新机制"
-            />
-          ) : (
-            <div className="p-8 text-center text-slate-500 italic bg-slate-900 rounded-lg border border-slate-700">
-              此为一个全新的阶段，所有机制将作为新增项直接导入，无需映射。
-            </div>
-          )}
-          <p className="text-xs text-slate-500 text-center">未连线的旧机制将自动保留不丢失。</p>
-        </div>
+        {oldMechs.length > 0 ? (
+          <VisualMappingBoard
+            leftItems={oldMechs}
+            rightItems={activePMap.newPart.mechanics}
+            getLeftId={m => m.id}
+            getLeftName={m => m.shortName}
+            getRightId={m => m.id}
+            getRightName={m => m.shortName}
+            mappings={boardMappings}
+            trashedLeftIds={activePMap.trashedMechIds}
+            onMapToRight={handleMapToRight}
+            onMapToTrash={handleMapToTrash}
+            onUnlinkLeft={handleUnlinkLeft}
+            leftTitle="当前阶段内旧机制"
+            rightTitle="导入的新机制"
+          />
+        ) : (
+          <div className="p-8 text-center text-slate-500 italic bg-slate-900 rounded-lg border border-slate-700">
+            此为一个全新的阶段，所有机制将作为新增项直接导入，无需映射。
+          </div>
+        )}
       </div>
     );
   };
@@ -453,8 +449,8 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
         </div>
 
         {/* Content */}
-        <div className="p-4 overflow-y-auto flex-1 flex flex-col">
-          {step === 1 && renderStep1()}
+        <div className="p-4 flex-1 min-h-0 flex flex-col">
+          {step === 1 && <div className="overflow-y-auto custom-scrollbar h-full">{renderStep1()}</div>}
           {step === 2 && renderStep2()}
           {step === 3 && renderStep3()}
         </div>
