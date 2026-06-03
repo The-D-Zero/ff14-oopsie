@@ -42,7 +42,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
       const mappedOldPartIds = new Set<string>();
 
       for (const np of importedProfile.parts) {
-        let matchedOld = targetBoss.parts.find(op => np.exportPresetMapTo && op.name === np.exportPresetMapTo && !mappedOldPartIds.has(op.id));
+        let matchedOld = targetBoss.parts.find(op => np.exportPresetMapTo && np.exportPresetMapTo.split(',').map(s=>s.trim()).includes(op.name) && !mappedOldPartIds.has(op.id));
         if (!matchedOld) {
           matchedOld = targetBoss.parts.find(op => op.name === np.name && !mappedOldPartIds.has(op.id));
         }
@@ -79,7 +79,7 @@ export function BossMergeModal({ importedProfile, onClose, initialTargetBossId }
           const mappedOldMechIds = new Set<string>();
 
           for (const nm of currentPMap.newPart.mechanics) {
-            let matchedOlds = oldMechs.filter(om => nm.exportPresetMapTo && om.shortName === nm.exportPresetMapTo && !mappedOldMechIds.has(om.id));
+            let matchedOlds = oldMechs.filter(om => nm.exportPresetMapTo && nm.exportPresetMapTo.split(',').map(s=>s.trim()).includes(om.shortName) && !mappedOldMechIds.has(om.id));
             if (matchedOlds.length === 0) {
               matchedOlds = oldMechs.filter(om => om.shortName === nm.shortName && !mappedOldMechIds.has(om.id));
             }
