@@ -1,0 +1,938 @@
+{
+  "id": "top",
+  "name": "欧米茄绝境验证战",
+  "parts": [
+    {
+      "id": "p1",
+      "name": "P1 欧米茄",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "循环程序(线塔)",
+          "officialName": "循环程序",
+          "startTime": "",
+          "endTime": "",
+          "notes": "接线踩塔 (第一至第四轮)",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "全能之主",
+          "officialName": "全能之主",
+          "startTime": "",
+          "endTime": "",
+          "notes": "火炎放射+单体导弹+分摊导弹",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "波动炮P(引导死刑)",
+          "officialName": "波动炮P",
+          "startTime": "",
+          "endTime": "",
+          "notes": "点名直线引导+双人最远扩散死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "原子射线",
+          "officialName": "原子射线",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "P2 协作程序",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "防御程序",
+          "officialName": "防御程序",
+          "startTime": "",
+          "endTime": "",
+          "notes": "防火墙隔离与死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "协作程序PT(一运)",
+          "officialName": "协作程序PT",
+          "startTime": "",
+          "endTime": "",
+          "notes": "索尼点名+分身攻击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "欧米茄烈炎/聚光灯",
+          "officialName": "聚光灯",
+          "startTime": "",
+          "endTime": "",
+          "notes": "分散与四四分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "协作程序LB(二运)",
+          "officialName": "协作程序LB",
+          "startTime": "",
+          "endTime": "",
+          "notes": "二运武装戍卫/陨石流星",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "激光骤雨",
+          "officialName": "激光骤雨",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "P3 潜在错误",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "速射式波动炮",
+          "officialName": "速射式波动炮",
+          "startTime": "",
+          "endTime": "",
+          "notes": "步进式环形AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "你好，世界(HW第一轮)",
+          "officialName": "你好，世界",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第一轮塔与红蓝毒判定",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "潜在错误(HW第二轮)",
+          "officialName": "潜在错误",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第二轮塔判定",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "潜在错误(HW第三轮)",
+          "officialName": "潜在错误",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第三轮塔判定",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "潜在错误(HW第四轮)",
+          "officialName": "潜在错误",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第四轮塔判定",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "严重错误",
+          "officialName": "严重错误",
+          "startTime": "",
+          "endTime": "",
+          "notes": "AOE与大圈判定",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "离子流出",
+          "officialName": "离子流出",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "P4 蓝屏",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "波动炮(第一轮)",
+          "officialName": "波动炮",
+          "startTime": "",
+          "endTime": "",
+          "notes": "八人直线与直线分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "波动炮(第二轮)",
+          "officialName": "波动炮",
+          "startTime": "",
+          "endTime": "",
+          "notes": "八人直线与直线分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "波动炮(第三轮)",
+          "officialName": "波动炮",
+          "startTime": "",
+          "endTime": "",
+          "notes": "八人直线与直线分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "蓝屏",
+          "officialName": "蓝屏",
+          "startTime": "",
+          "endTime": "",
+          "notes": "20%血量以下狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "P5 金色平原",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "太阳射线1",
+          "officialName": "太阳射线",
+          "startTime": "",
+          "endTime": "",
+          "notes": "死刑双连击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "代码：＊能＊（德尔塔）",
+          "officialName": "德尔塔",
+          "startTime": "",
+          "endTime": "",
+          "notes": "一运德尔塔处理",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "太阳射线2",
+          "officialName": "太阳射线",
+          "startTime": "",
+          "endTime": "",
+          "notes": "死刑双连击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "代码：＊能＊（西格玛）",
+          "officialName": "西格玛",
+          "startTime": "",
+          "endTime": "",
+          "notes": "二运西格玛处理",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "太阳射线3",
+          "officialName": "太阳射线",
+          "startTime": "",
+          "endTime": "",
+          "notes": "死刑双连击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "代码：＊能＊（欧米茄）",
+          "officialName": "欧米茄",
+          "startTime": "",
+          "endTime": "",
+          "notes": "三运欧米茄处理",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "盲信",
+          "officialName": "盲信",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴转场",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "P6 宇宙欧米茄",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "宇宙记忆",
+          "officialName": "宇宙记忆",
+          "startTime": "",
+          "endTime": "",
+          "notes": "转场超痛AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "宇宙龙炎(第一轮)",
+          "officialName": "宇宙龙炎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "人群分摊与坦克死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "波动炮限制器减档(地火1)",
+          "officialName": "波动炮限制器减档",
+          "startTime": "",
+          "endTime": "",
+          "notes": "地火与直线死刑/分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "宇宙龙炎(第二轮)",
+          "officialName": "宇宙龙炎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "人群分摊与坦克死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "波动炮：限制解除(地火2)",
+          "officialName": "波动炮：限制解除",
+          "startTime": "",
+          "endTime": "",
+          "notes": "地火与直线死刑/分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "宇宙流星(黄圈核爆)",
+          "officialName": "宇宙流星",
+          "startTime": "",
+          "endTime": "",
+          "notes": "全体黄圈后点名陨石",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "魔数与狂暴",
+          "officialName": "魔数",
+          "startTime": "",
+          "endTime": "",
+          "notes": "两轮魔数与最终狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

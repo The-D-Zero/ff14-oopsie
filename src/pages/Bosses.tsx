@@ -9,6 +9,7 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSo
 import { CSS } from '@dnd-kit/utilities';
 import { BossMergeModal } from '../components/BossMergeModal';
 import JSZip from 'jszip';
+import { builtinTemplates } from '../data/templates';
 
 function SortableMechanic({ bossId, partId, mechanic }: { bossId: string, partId: string, mechanic: Mechanic }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: mechanic.id });
@@ -222,7 +223,7 @@ const X = ({ size = 24, className = "" }) => (
 );
 
 export default function Bosses() {
-  const { bossProfiles, addBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
+  const { bossProfiles, addBossProfile, deleteBossProfile, addBossPart, reorderBossParts, importBossProfile } = useAppStore();
   const [searchParams] = useSearchParams();
   const urlBossId = searchParams.get('bossId');
   const urlPartId = searchParams.get('partId');
@@ -328,6 +329,20 @@ export default function Bosses() {
     e.target.value = ''; // Reset input
   };
 
+  const handleLoadBuiltinTemplate = (profile: BossProfile) => {
+    // 拷贝并生成新ID以防冲突
+    const newProfile = { ...profile, id: crypto.randomUUID() };
+    
+    // 如果已经存在同名副本，触发合并模式
+    const existingBoss = bossProfiles.find(b => b.name === newProfile.name);
+    if (existingBoss) {
+      setMergeProfilePayload(newProfile);
+    } else {
+      importBossProfile(newProfile);
+      setSelectedBossId(newProfile.id);
+    }
+  };
+
   return (
     <div className="flex flex-col h-full bg-slate-900">
       <div className="flex justify-between items-center mb-6">
@@ -372,6 +387,22 @@ export default function Bosses() {
                 <button onClick={handleCreateBoss} className="bg-blue-600 hover:bg-blue-500 text-white rounded px-2 py-1.5">
                   <Plus size={16} />
                 </button>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-slate-700">
+              <h3 className="text-[10px] text-slate-500 mb-2 font-bold uppercase tracking-wider">内置绝本模板</h3>
+              <div className="grid grid-cols-3 gap-2">
+                {builtinTemplates.map(t => (
+                  <button 
+                    key={t.id}
+                    onClick={() => handleLoadBuiltinTemplate(t.data)}
+                    className="bg-slate-900 hover:bg-blue-900/30 hover:text-blue-400 hover:border-blue-700 border border-slate-700 text-slate-300 py-1.5 rounded transition-colors text-[10px] font-medium flex flex-col items-center gap-0.5"
+                    title={t.description}
+                  >
+                    <span>{t.id.toUpperCase()}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>

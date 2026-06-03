@@ -1,0 +1,1232 @@
+{
+  "id": "dsr",
+  "name": "幻想龙诗绝境战",
+  "parts": [
+    {
+      "id": "p1",
+      "name": "P1 教皇厅",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "开场/至圣",
+          "officialName": "至圣",
+          "startTime": "",
+          "endTime": "",
+          "notes": "平A与转场AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "无维空间/死刑",
+          "officialName": "无维空间",
+          "startTime": "",
+          "endTime": "",
+          "notes": "月环/钢铁接线死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "苍穹炽焰",
+          "officialName": "苍穹炽焰",
+          "startTime": "",
+          "endTime": "",
+          "notes": "全员分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "明光散裂/处刑",
+          "officialName": "明光散裂",
+          "startTime": "",
+          "endTime": "",
+          "notes": "多维空间斩/冲锋球/高伤死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "PS手柄",
+          "officialName": "天火",
+          "startTime": "",
+          "endTime": "",
+          "notes": "击退与天火点名锁链",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "狂暴",
+          "officialName": "光辉剑的决意",
+          "startTime": "",
+          "endTime": "",
+          "notes": "全维/无维空间与狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "P2 骑神托尔丹",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "万变水波/三连劈",
+          "officialName": "阿斯卡隆之威",
+          "startTime": "",
+          "endTime": "",
+          "notes": "开场连段攻击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "苍天之阵：雷枪",
+          "officialName": "苍天之阵：雷枪",
+          "startTime": "",
+          "endTime": "",
+          "notes": "一运雷枪全流程",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "天踵",
+          "officialName": "天踵",
+          "startTime": "",
+          "endTime": "",
+          "notes": "雷枪后死刑与三连劈",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "苍天之阵：圣杖",
+          "officialName": "苍天之阵：圣杖",
+          "startTime": "",
+          "endTime": "",
+          "notes": "二运圣杖全流程",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "神圣彗星/万物终结",
+          "officialName": "神圣彗星",
+          "startTime": "",
+          "endTime": "",
+          "notes": "陨石重叠爆炸与狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "P3 尼德霍格",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "堕天龙炎冲",
+          "officialName": "堕天龙炎冲",
+          "startTime": "",
+          "endTime": "",
+          "notes": "麻将123塔与分摊分散连击",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "武神枪",
+          "officialName": "武神枪",
+          "startTime": "",
+          "endTime": "",
+          "notes": "直线引导",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "黑暗龙炎冲(八人塔)",
+          "officialName": "黑暗龙炎冲",
+          "startTime": "",
+          "endTime": "",
+          "notes": "踩八人塔",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "追魂炮",
+          "officialName": "追魂炮",
+          "startTime": "",
+          "endTime": "",
+          "notes": "线塔死刑",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "绝命怒嚎",
+          "officialName": "绝命怒嚎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "P4 邪眼 & P4.5 奥尔什方",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "苦闷怒嚎",
+          "officialName": "苦闷怒嚎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "带流血DOT的AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "核爆灾祸/耀星",
+          "officialName": "核爆灾祸",
+          "startTime": "",
+          "endTime": "",
+          "notes": "红蓝撞球机制",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "幻象冲",
+          "officialName": "幻象冲",
+          "startTime": "",
+          "endTime": "",
+          "notes": "连续四轮死刑引导",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "绝命怒嚎",
+          "officialName": "绝命怒嚎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "龙眼狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "空间牢狱",
+          "officialName": "空间牢狱",
+          "startTime": "",
+          "endTime": "",
+          "notes": "拉入死斗圈(救老伯爵)",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "光翼闪/冲击波",
+          "officialName": "光翼闪",
+          "startTime": "",
+          "endTime": "",
+          "notes": "奶枪挡枪与分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "纯洁心灵",
+          "officialName": "纯洁心灵",
+          "startTime": "",
+          "endTime": "",
+          "notes": "成功救出AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "P5 伪典托尔丹",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "圣徒洗礼",
+          "officialName": "圣徒洗礼",
+          "startTime": "",
+          "endTime": "",
+          "notes": "开场洗礼",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "至天之阵：风枪",
+          "officialName": "至天之阵：风枪",
+          "startTime": "",
+          "endTime": "",
+          "notes": "风枪全流程机制",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "天踵",
+          "officialName": "天踵",
+          "startTime": "",
+          "endTime": "",
+          "notes": "风枪后死刑与三连劈",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "至天之阵：死刻",
+          "officialName": "至天之阵：死刻",
+          "startTime": "",
+          "endTime": "",
+          "notes": "死刻(死宣/魅惑)全流程机制",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "陨石圣星",
+          "officialName": "陨石圣星",
+          "startTime": "",
+          "endTime": "",
+          "notes": "召唤并击破八个陨石",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "以太爆发",
+          "officialName": "以太爆发",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "P6 双龙",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "冰火吐息1",
+          "officialName": "邪龙/圣龙的吐息",
+          "startTime": "",
+          "endTime": "",
+          "notes": "双龙死刑与冰火DOT",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "无尽轮回/神圣之翼",
+          "officialName": "无尽轮回",
+          "startTime": "",
+          "endTime": "",
+          "notes": "双奶分摊/远离发光半场",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "死亡轮回",
+          "officialName": "死亡轮回",
+          "startTime": "",
+          "endTime": "",
+          "notes": "火球分散与连续分摊AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "冰火吐息2",
+          "officialName": "邪龙/圣龙的吐息",
+          "startTime": "",
+          "endTime": "",
+          "notes": "双龙第二轮死刑与冰火DOT",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "双龙俯冲",
+          "officialName": "圣力俯冲/邪炎俯冲",
+          "startTime": "",
+          "endTime": "",
+          "notes": "双龙俯冲与空降衰减",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "绝命怒嚎",
+          "officialName": "绝命怒嚎",
+          "startTime": "",
+          "endTime": "",
+          "notes": "狂暴读条",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "name": "P7 骑龙神",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "异史终结",
+          "officialName": "异史终结",
+          "startTime": "",
+          "endTime": "",
+          "notes": "转场大AOE",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "三地火1/三位一体",
+          "officialName": "百京核爆剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第一轮地火与光暗平A",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "死亡轮回1",
+          "officialName": "死亡轮回剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第一轮多段分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "三陨石1",
+          "officialName": "十亿核爆剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第一轮三颗陨石",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "三地火2/三位一体",
+          "officialName": "百京核爆剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第二轮地火与光暗平A",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "shortName": "死亡轮回2",
+          "officialName": "死亡轮回剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第二轮多段分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "shortName": "三陨石2",
+          "officialName": "十亿核爆剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第二轮三颗陨石",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m8",
+          "shortName": "三地火3/三位一体",
+          "officialName": "百京核爆剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第三轮地火与光暗平A",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m9",
+          "shortName": "死亡轮回3",
+          "officialName": "死亡轮回剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "第三轮多段分摊",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        },
+        {
+          "id": "m10",
+          "shortName": "无尽顿悟剑(狂暴)",
+          "officialName": "无尽顿悟剑",
+          "startTime": "",
+          "endTime": "",
+          "notes": "三轮献祭狂暴",
+          "exportPresetMapTo": "",
+          "errorPoints": [
+            {
+              "id": "ep1",
+              "name": "机制处理错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep2",
+              "name": "减伤/团减错误",
+              "isDeleted": false
+            },
+            {
+              "id": "ep3",
+              "name": "倒地/减员连带",
+              "isDeleted": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store';
 import type { AppState, BossProfile } from '../store';
 import { Swords, Users, ArrowRight, Check, Download, Save, UserPlus, HelpCircle } from 'lucide-react';
+import { builtinTemplates } from '../data/templates';
 
 export default function Setup() {
   const navigate = useNavigate();
@@ -155,6 +156,13 @@ export default function Setup() {
     e.target.value = '';
   };
 
+  const handleLoadBuiltinTemplate = (profile: BossProfile) => {
+    // 拷贝并生成新ID以防冲突
+    const newProfile = { ...profile, id: crypto.randomUUID() };
+    importBossProfile(newProfile);
+    setStep(3);
+  };
+
   const handleImportBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -218,7 +226,22 @@ export default function Setup() {
           </form>
 
           <div className="mt-8 pt-6 border-t border-slate-700/50">
-            <p className="text-xs text-slate-500 text-center mb-4">或者，如果您有现成的模版或备份：</p>
+            <p className="text-xs text-slate-500 text-center mb-4">您可以直接使用内置绝本预设（含完整阶段与机制）：</p>
+            <div className="grid grid-cols-3 gap-2 mb-4">
+              {builtinTemplates.map(t => (
+                <button 
+                  key={t.id} 
+                  type="button"
+                  onClick={() => handleLoadBuiltinTemplate(t.data)} 
+                  className="bg-slate-900 hover:bg-blue-900/30 hover:text-blue-400 hover:border-blue-700 border border-slate-700 text-slate-300 py-2 rounded-lg transition-colors text-xs font-medium flex flex-col items-center justify-center gap-1"
+                >
+                  <span>{t.name.split(' ')[0]}</span>
+                  <span className="text-[10px] opacity-60">{t.id.toUpperCase()}</span>
+                </button>
+              ))}
+            </div>
+
+            <p className="text-xs text-slate-500 text-center mb-4 border-t border-slate-700/50 pt-4">或者导入本地备份文件：</p>
             <div className="flex gap-3">
               <label className="flex-1 flex flex-col items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 border border-slate-600 text-slate-300 py-3 rounded-lg cursor-pointer transition-colors text-xs font-medium">
                 <Download size={18} className="text-emerald-400" /> 导入副本模版
