@@ -333,14 +333,8 @@ export default function Bosses() {
     // 拷贝并生成新ID以防冲突
     const newProfile = { ...profile, id: crypto.randomUUID() };
     
-    // 如果已经存在同名副本，触发合并模式
-    const existingBoss = bossProfiles.find(b => b.name === newProfile.name);
-    if (existingBoss) {
-      setMergeProfilePayload(newProfile);
-    } else {
-      importBossProfile(newProfile);
-      setSelectedBossId(newProfile.id);
-    }
+    // 无条件触发合并导入选项对话框
+    setMergeProfilePayload(newProfile);
   };
 
   return (
