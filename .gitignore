@@ -35,8 +35,9 @@ server/database.sqlite
 server/*.db
 server/ff14-oopsie.sqlite
 
-# Agent Skills
-.agents/skills/
+# Local Agent configs
+.agents/
+.antigravitycli/
 skills-lock.json
 
 # Tests and scratch
