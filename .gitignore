@@ -34,3 +34,10 @@ dist-ssr
 server/database.sqlite
 server/*.db
 server/ff14-oopsie.sqlite
+
+# Agent Skills
+.agents/skills/
+skills-lock.json
+
+# Tests and scratch
+test/
