@@ -10,28 +10,16 @@
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "开场/恶狠狠毁荡",
+          "shortName": "恶狠狠毁荡",
           "officialName": "恶狠狠毁荡",
           "startTime": "",
           "endTime": "",
           "notes": "开场平A至第一次毁荡死刑",
-          "exportPresetMapTo": "",
+          "exportPresetMapTo": "开场/恶狠狠毁荡",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
@@ -40,180 +28,40 @@
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像(一运)/呼啦啦爆炎/波动炮/连环环陷阱/传毒解法",
-          "exportPresetMapTo": "",
+          "notes": "包含：众神之像(一运)/呼啦啦爆炎/波动炮/连环环陷阱/传毒解法，以及后续制裁之光与超驱动1",
+          "exportPresetMapTo": "众神之像1,制裁之光/超驱动1",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m3",
-          "shortName": "制裁之光/超驱动1",
-          "officialName": "制裁之光",
-          "startTime": "",
-          "endTime": "",
-          "notes": "制裁之光AOE与三次超驱动死刑",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m4",
-          "shortName": "众神之像2(重力岩石)",
+          "shortName": "众神之像2",
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像(二运)/重力弹/岩石弹/传毒解法",
-          "exportPresetMapTo": "",
+          "notes": "包含：众神之像(二运)/重力弹/岩石弹/传毒解法，及恶狠狠毁荡2、制裁之光与超驱动2",
+          "exportPresetMapTo": "众神之像2(重力岩石),恶狠狠毁荡2/连环陷阱,制裁之光/超驱动2",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m5",
-          "shortName": "恶狠狠毁荡2/连环陷阱",
-          "officialName": "恶狠狠毁荡",
-          "startTime": "",
-          "endTime": "",
-          "notes": "恶狠狠毁荡/重力弹/岩石弹/连环环陷阱/强重力",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m6",
-          "shortName": "制裁之光/超驱动2",
-          "officialName": "制裁之光",
-          "startTime": "",
-          "endTime": "",
-          "notes": "制裁之光AOE与三次超驱动死刑",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m7",
-          "shortName": "众神之像3(睡魔圣母)",
+          "shortName": "众神之像3",
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像(三运)/连环环陷阱/睡魔+圣母/传毒/箭头大圈法",
-          "exportPresetMapTo": "",
+          "notes": "包含：众神之像(三运)/连环环陷阱/睡魔+圣母/传毒/箭头大圈法，及转场狂暴",
+          "exportPresetMapTo": "众神之像3(睡魔圣母),制裁之光(转场)",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m8",
-          "shortName": "制裁之光(转场)",
-          "officialName": "制裁之光",
-          "startTime": "",
-          "endTime": "",
-          "notes": "转场或狂暴判定制裁之光",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         }
       ]
@@ -226,236 +74,72 @@
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "终末双腕/遗弃末世",
+          "shortName": "遗弃末世与终末双腕",
           "officialName": "终末双腕",
           "startTime": "",
           "endTime": "",
           "notes": "终末双腕分摊与遗弃末世(已勘误)",
-          "exportPresetMapTo": "",
+          "exportPresetMapTo": "终末双腕/遗弃末世",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m2",
-          "shortName": "过去未来终结1",
+          "shortName": "未来与过去终结",
           "officialName": "过去终结/未来终结",
           "startTime": "",
           "endTime": "",
-          "notes": "光之波动/咏唱危机/过去未来终结/消灭之脚(第1轮)",
-          "exportPresetMapTo": "",
+          "notes": "光之波动/咏唱危机/4组过去未来终结/消灭之脚",
+          "exportPresetMapTo": "过去未来终结1,过去未来终结2,过去未来终结3,过去未来终结4",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m3",
-          "shortName": "过去未来终结2",
-          "officialName": "过去终结/未来终结",
-          "startTime": "",
-          "endTime": "",
-          "notes": "光之波动/咏唱危机/过去未来终结/消灭之脚(第2轮)",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m4",
-          "shortName": "过去未来终结3",
-          "officialName": "过去终结/未来终结",
-          "startTime": "",
-          "endTime": "",
-          "notes": "光之波动/咏唱危机/过去未来终结/消灭之脚(第3轮)",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m5",
-          "shortName": "过去未来终结4",
-          "officialName": "过去终结/未来终结",
-          "startTime": "",
-          "endTime": "",
-          "notes": "光之波动/咏唱危机/过去未来终结/消灭之脚(第4轮)",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m6",
-          "shortName": "制裁之光/三角",
+          "shortName": "制裁之光与三角",
           "officialName": "制裁之光",
           "startTime": "",
           "endTime": "",
           "notes": "制裁之光AOE接三角(妖星乱舞)",
-          "exportPresetMapTo": "",
+          "exportPresetMapTo": "制裁之光/三角",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m7",
-          "shortName": "破坏之翼1",
+          "shortName": "破坏之翼",
           "officialName": "破坏之翼",
           "startTime": "",
           "endTime": "",
-          "notes": "破坏之翼(单翅膀/双翅膀)",
-          "exportPresetMapTo": "",
+          "notes": "单双破坏之翼接终末双腕死刑分摊",
+          "exportPresetMapTo": "破坏之翼1,破坏之翼2/终末双腕",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
-          ]
-        },
-        {
-          "id": "m8",
-          "shortName": "破坏之翼2/终末双腕",
-          "officialName": "破坏之翼",
-          "startTime": "",
-          "endTime": "",
-          "notes": "破坏之翼接终末双腕死刑分摊",
-          "exportPresetMapTo": "",
-          "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         },
         {
           "id": "m9",
-          "shortName": "制裁之光(狂暴)",
+          "shortName": "狂暴",
           "officialName": "制裁之光",
           "startTime": "",
           "endTime": "",
           "notes": "最终狂暴读条",
-          "exportPresetMapTo": "",
+          "exportPresetMapTo": "制裁之光(狂暴)",
           "errorPoints": [
-            {
-              "id": "ep1",
-              "name": "机制处理错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep2",
-              "name": "减伤/团减错误",
-              "isDeleted": false
-            },
-            {
-              "id": "ep3",
-              "name": "倒地/减员连带",
-              "isDeleted": false
-            }
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
           ]
         }
       ]
