@@ -1,6 +1,6 @@
 {
   "id": "o8s",
-  "name": "妖星乱舞绝境战（根据盗火攻略整理-06031816）",
+  "name": "妖星乱舞绝境战（根据盗火攻略整理-06040157）",
   "parts": [
     {
       "id": "p1",
@@ -40,7 +40,7 @@
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像/呼啦啦爆炎/波动炮/爆炸/连环环陷阱",
+          "notes": "众神之像(一运)/呼啦啦爆炎/波动炮/连环环陷阱/传毒解法",
           "exportPresetMapTo": "",
           "errorPoints": [
             {
@@ -92,7 +92,7 @@
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像/重力弹/岩石弹",
+          "notes": "众神之像(二运)/重力弹/岩石弹/传毒解法",
           "exportPresetMapTo": "",
           "errorPoints": [
             {
@@ -170,7 +170,7 @@
           "officialName": "众神之像",
           "startTime": "",
           "endTime": "",
-          "notes": "众神之像/连环环陷阱/睡魔的神气+圣母的神气/呼啦啦爆炎",
+          "notes": "众神之像(三运)/连环环陷阱/睡魔+圣母/传毒/箭头大圈法",
           "exportPresetMapTo": "",
           "errorPoints": [
             {
@@ -230,7 +230,7 @@
           "officialName": "终末双腕",
           "startTime": "",
           "endTime": "",
-          "notes": "终末双腕分摊与遗弃末世大机制",
+          "notes": "终末双腕分摊与遗弃末世(已勘误)",
           "exportPresetMapTo": "",
           "errorPoints": [
             {
