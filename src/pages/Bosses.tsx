@@ -223,7 +223,7 @@ const X = ({ size = 24, className = "" }) => (
 );
 
 export default function Bosses() {
-  const { bossProfiles, addBossProfile, deleteBossProfile, addBossPart, reorderBossParts, importBossProfile } = useAppStore();
+  const { bossProfiles, addBossProfile, updateBossProfile, deleteBossProfile, addBossPart, reorderBossParts } = useAppStore();
   const [searchParams] = useSearchParams();
   const urlBossId = searchParams.get('bossId');
   const urlPartId = searchParams.get('partId');
@@ -405,33 +405,52 @@ export default function Bosses() {
         <div className="flex-1 overflow-y-auto pr-2 pb-10 relative">
           {activeBoss ? (
             <div className="space-y-4">
-              <div className="flex justify-between items-center bg-slate-800 p-4 rounded-lg border border-slate-700 sticky top-0 z-20 shadow-sm">
-                <h2 className="text-xl font-bold">{activeBoss.name} - 阶段编辑</h2>
-                <div className="flex gap-2">
-                  <div className="relative group">
-                    <button className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
-                      <Upload size={16} /> 导出副本模板 <ChevronDown size={14} />
-                    </button>
-                    <div className="absolute right-0 top-full mt-1 w-48 bg-slate-800 border border-slate-700 rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-30 overflow-hidden">
-                      <button onClick={() => handleExport('zip')} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-blue-600 hover:text-white">
-                        导出为 .zip (推荐)
+              <div className="bg-slate-800 p-4 rounded-lg border border-slate-700 sticky top-0 z-20 shadow-sm">
+                <div className="flex justify-between items-center">
+                  <h2 className="text-xl font-bold">{activeBoss.name} - 阶段编辑</h2>
+                  <div className="flex gap-2">
+                    <div className="relative group">
+                      <button className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded text-sm transition-colors">
+                        <Upload size={16} /> 导出副本模板 <ChevronDown size={14} />
                       </button>
-                      <button onClick={() => handleExport('json')} className="w-full text-left px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">
-                        导出为 .json
-                      </button>
+                      <div className="absolute right-0 top-full mt-1 w-48 bg-slate-800 border border-slate-700 rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-30 overflow-hidden">
+                        <button onClick={() => handleExport('zip')} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-blue-600 hover:text-white">
+                          导出为 .zip (推荐)
+                        </button>
+                        <button onClick={() => handleExport('json')} className="w-full text-left px-4 py-2 text-sm text-slate-300 hover:bg-slate-700">
+                          导出为 .json
+                        </button>
+                      </div>
                     </div>
+                    <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 text-sm bg-slate-700 hover:bg-slate-600 text-white py-1 px-3 rounded transition-colors">
+                      <Plus size={16} /> 添加阶段
+                    </button>
+                    <button onClick={() => {
+                      if (confirm('确认删除该副本吗？相关联的队伍数据将会受到影响。')) {
+                        deleteBossProfile(activeBoss.id);
+                        setSelectedBossId('');
+                      }
+                    }} className="flex items-center gap-1 bg-red-600/20 hover:bg-red-600/40 text-red-400 px-3 py-1.5 rounded text-sm transition-colors" title="删除该副本模板">
+                      <Trash2 size={16} />
+                    </button>
                   </div>
-                  <button onClick={() => addBossPart(activeBoss.id, `P${activeBoss.parts.length + 1}`)} className="flex items-center gap-1 text-sm bg-slate-700 hover:bg-slate-600 text-white py-1 px-3 rounded transition-colors">
-          <Plus size={16} /> 添加阶段
-        </button>
-                  <button onClick={() => {
-                    if (confirm('确认删除该副本吗？相关联的队伍数据将会受到影响。')) {
-                      deleteBossProfile(activeBoss.id);
-                      setSelectedBossId('');
-                    }
-                  }} className="text-red-400 hover:text-red-300 p-1 transition-colors -mr-1">
-                    <Trash2 size={16} />
-                  </button>
+                </div>
+                
+                <div className="mt-3 pt-3 border-t border-slate-700">
+                  <details className="group">
+                    <summary className="cursor-pointer text-sm text-slate-400 hover:text-slate-200 select-none flex items-center gap-1 font-medium">
+                      <ChevronDown size={14} className="group-open:-rotate-180 transition-transform duration-200" />
+                      简介
+                    </summary>
+                    <div className="mt-3">
+                       <textarea 
+                         value={activeBoss.description || ''}
+                         onChange={(e) => updateBossProfile(activeBoss.id, { description: e.target.value })}
+                         placeholder="可以在这里写上关于该副本的简介或声明（支持多行），此内容在导出模板时将会一同导出..."
+                         className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-sm text-slate-300 resize-y min-h-[80px] focus:outline-none focus:border-blue-500 transition-colors"
+                       />
+                    </div>
+                  </details>
                 </div>
               </div>
 

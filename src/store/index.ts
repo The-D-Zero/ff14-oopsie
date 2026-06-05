@@ -68,6 +68,7 @@ export interface MistakeMigration {
 export interface BossProfile {
   id: string;
   name: string;
+  description?: string;
   parts: BossPart[];
 }
 
