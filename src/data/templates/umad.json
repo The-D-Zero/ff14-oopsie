@@ -1,6 +1,6 @@
 {
   "id": "o8s",
-  "name": "妖星乱舞绝境战（根据盗火攻略整理-06050200）",
+  "name": "妖星乱舞绝境战（根据盗火攻略整理-06051800）",
   "description": "本速报攻略由盗火队整理，遵循 CC BY-NC-SA 协议。\n\n本应用与盗火队无直接关联，仅作为便利工具整合了攻略数据。",
   "parts": [
     {
@@ -103,12 +103,12 @@
         },
         {
           "id": "m6",
-          "shortName": "制裁之光与三角",
+          "shortName": "制裁之光与异三角",
           "officialName": "制裁之光",
           "startTime": "",
           "endTime": "",
-          "notes": "制裁之光AOE接三角(妖星乱舞)",
-          "exportPresetMapTo": "制裁之光/三角",
+          "notes": "制裁之光AOE接异三角(妖星乱舞)",
+          "exportPresetMapTo": "制裁之光/异三角,制裁之光/三角",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
@@ -137,6 +137,28 @@
           "endTime": "",
           "notes": "最终狂暴读条",
           "exportPresetMapTo": "制裁之光(狂暴)",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "P3",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "一运深层痛楚",
+          "officialName": "深层痛楚",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P3一运：深层痛楚",
+          "exportPresetMapTo": "一运深层痛楚,深层痛楚",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
