@@ -1,6 +1,6 @@
 {
   "id": "o8s",
-  "name": "妖星乱舞绝境战（根据盗火攻略整理-06051800）",
+  "name": "妖星乱舞绝境战（根据盗火攻略整理-06071814）",
   "description": "本速报攻略由盗火队整理，遵循 CC BY-NC-SA 协议。\n\n本应用与盗火队无直接关联，仅作为便利工具整合了攻略数据。",
   "parts": [
     {
@@ -159,6 +159,20 @@
           "endTime": "",
           "notes": "P3一运：深层痛楚",
           "exportPresetMapTo": "一运深层痛楚,深层痛楚",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "二运地震",
+          "officialName": "地震",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P3二运：地震（初版，卡奥斯引导规定及躲避细则后续更新）",
+          "exportPresetMapTo": "二运地震,地震",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
