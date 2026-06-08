@@ -1,6 +1,6 @@
 {
   "id": "o8s",
-  "name": "妖星乱舞绝境战（根据盗火攻略整理-06080657）",
+  "name": "妖星乱舞绝境战（根据盗火攻略整理-06081247）",
   "description": "本速报攻略由盗火队整理，遵循 CC BY-NC-SA 协议。\n\n本应用与盗火队无直接关联，仅作为便利工具整合了攻略数据。",
   "parts": [
     {
@@ -173,6 +173,28 @@
           "endTime": "",
           "notes": "P3二运：地震（初版，卡奥斯引导规定及躲避细则后续更新）",
           "exportPresetMapTo": "二运地震,地震",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "P4",
+      "maxDuration": "",
+      "exportPresetMapTo": "",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "P4全流程",
+          "officialName": "全流程",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P4全流程（石化眼靠近场中，人群目标圈外）",
+          "exportPresetMapTo": "P4全流程,全流程",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
