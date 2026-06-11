@@ -300,6 +300,84 @@
           ]
         }
       ]
+    },
+    {
+      "id": "p5",
+      "name": "P5 最终阶段",
+      "maxDuration": "",
+      "exportPresetMapTo": "P5",
+      "mechanics": [
+        {
+          "id": "m1",
+          "shortName": "P5开场与死刑",
+          "officialName": "P5开场",
+          "startTime": "",
+          "endTime": "",
+          "notes": "进入P5后的转场伤害及开场死刑",
+          "exportPresetMapTo": "P5开场",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "一运",
+          "officialName": "一运",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P5首个大型运动会机制",
+          "exportPresetMapTo": "P5一运",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "二运",
+          "officialName": "二运",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P5进阶运动会机制",
+          "exportPresetMapTo": "P5二运",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "三运与软狂暴",
+          "officialName": "三运",
+          "startTime": "",
+          "endTime": "",
+          "notes": "软狂暴阶段连续机制应对",
+          "exportPresetMapTo": "P5三运",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "最终狂暴",
+          "officialName": "狂暴",
+          "startTime": "",
+          "endTime": "",
+          "notes": "最终输出判定与绝境战尾声",
+          "exportPresetMapTo": "P5狂暴,P5最终狂暴",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        }
+      ]
     }
   ]
 }
