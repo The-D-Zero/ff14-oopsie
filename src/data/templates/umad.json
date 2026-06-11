@@ -153,7 +153,21 @@
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "一运深层痛楚",
+          "shortName": "P3开场及准备",
+          "officialName": "开场及准备",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P3开场平A及环境伤害",
+          "exportPresetMapTo": "P3开场",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "一运：深层痛楚",
           "officialName": "深层痛楚",
           "startTime": "",
           "endTime": "",
@@ -166,13 +180,41 @@
           ]
         },
         {
-          "id": "m2",
-          "shortName": "二运地震",
+          "id": "m3",
+          "shortName": "卡奥斯引导与死刑",
+          "officialName": "卡奥斯",
+          "startTime": "",
+          "endTime": "",
+          "notes": "卡奥斯的引导规定及死刑应对",
+          "exportPresetMapTo": "卡奥斯引导",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "二运：地震",
           "officialName": "地震",
           "startTime": "",
           "endTime": "",
-          "notes": "P3二运：地震（初版，卡奥斯引导规定及躲避细则后续更新）",
+          "notes": "P3二运：地震躲避细则",
           "exportPresetMapTo": "二运地震,地震",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "P3转场及狂暴",
+          "officialName": "转场及狂暴",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P3最终输出阶段及转场机制",
+          "exportPresetMapTo": "P3转场",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
@@ -189,12 +231,68 @@
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "P4全流程",
-          "officialName": "全流程",
+          "shortName": "P4石化眼",
+          "officialName": "石化眼",
           "startTime": "",
           "endTime": "",
-          "notes": "P4全流程（石化眼靠近场中，人群目标圈外）",
-          "exportPresetMapTo": "P4全流程,全流程",
+          "notes": "P4开场机制，石化眼靠近场中，人群目标圈外",
+          "exportPresetMapTo": "P4全流程,全流程,P4石化眼,石化眼",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m2",
+          "shortName": "一运：妖星乱舞",
+          "officialName": "妖星乱舞",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P4一运跑位机制",
+          "exportPresetMapTo": "P4一运",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m3",
+          "shortName": "大十字与双腕死刑",
+          "officialName": "大十字",
+          "startTime": "",
+          "endTime": "",
+          "notes": "大十字机制处理及终末双腕死刑应对",
+          "exportPresetMapTo": "大十字",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m4",
+          "shortName": "二运：终结与轮回",
+          "officialName": "终结与轮回",
+          "startTime": "",
+          "endTime": "",
+          "notes": "P4二运机制处理",
+          "exportPresetMapTo": "P4二运",
+          "errorPoints": [
+            { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
+            { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
+            { "id": "ep3", "name": "倒地/减员连带", "isDeleted": false }
+          ]
+        },
+        {
+          "id": "m5",
+          "shortName": "P4最终狂暴",
+          "officialName": "最终狂暴",
+          "startTime": "",
+          "endTime": "",
+          "notes": "最终狂暴读条及输出判定",
+          "exportPresetMapTo": "P4最终狂暴",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
