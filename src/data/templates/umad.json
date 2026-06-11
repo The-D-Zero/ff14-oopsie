@@ -147,18 +147,18 @@
     },
     {
       "id": "p3",
-      "name": "P3",
+      "name": "P3 卡奥斯-艾克斯迪斯双打",
       "maxDuration": "",
-      "exportPresetMapTo": "",
+      "exportPresetMapTo": "P3",
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "P3开场及准备",
-          "officialName": "开场及准备",
+          "shortName": "P3开场及双打",
+          "officialName": "双打及暴雷",
           "startTime": "",
           "endTime": "",
-          "notes": "P3开场平A及环境伤害",
-          "exportPresetMapTo": "P3开场",
+          "notes": "开场防火墙及卡奥斯/艾克斯迪斯处理",
+          "exportPresetMapTo": "P3开场,P3开场及准备",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
@@ -171,7 +171,7 @@
           "officialName": "深层痛楚",
           "startTime": "",
           "endTime": "",
-          "notes": "P3一运：深层痛楚",
+          "notes": "包含水火风法阵及超级跳引导",
           "exportPresetMapTo": "一运深层痛楚,深层痛楚",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -181,12 +181,12 @@
         },
         {
           "id": "m3",
-          "shortName": "卡奥斯引导与死刑",
-          "officialName": "卡奥斯",
+          "shortName": "究极冲击波(麻将)与死刑",
+          "officialName": "究极冲击波",
           "startTime": "",
           "endTime": "",
-          "notes": "卡奥斯的引导规定及死刑应对",
-          "exportPresetMapTo": "卡奥斯引导",
+          "notes": "一运后的麻将冲锋、暴雷连击死刑",
+          "exportPresetMapTo": "卡奥斯引导,麻将冲锋",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
@@ -199,7 +199,7 @@
           "officialName": "地震",
           "startTime": "",
           "endTime": "",
-          "notes": "P3二运：地震躲避细则",
+          "notes": "包含地震清血死宣、半场刀及前两轮黑洞接线",
           "exportPresetMapTo": "二运地震,地震",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -209,12 +209,12 @@
         },
         {
           "id": "m5",
-          "shortName": "P3转场及狂暴",
-          "officialName": "转场及狂暴",
+          "shortName": "白洞及狂暴",
+          "officialName": "白洞",
           "startTime": "",
           "endTime": "",
-          "notes": "P3最终输出阶段及转场机制",
-          "exportPresetMapTo": "P3转场",
+          "notes": "三四轮黑洞接线、辣尾、白洞奶满及转场",
+          "exportPresetMapTo": "P3转场,白洞及狂暴",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
             { "id": "ep2", "name": "减伤/团减错误", "isDeleted": false },
@@ -225,17 +225,17 @@
     },
     {
       "id": "p4",
-      "name": "P4",
+      "name": "P4 真假延时咏唱",
       "maxDuration": "",
       "exportPresetMapTo": "",
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "P4石化眼",
-          "officialName": "石化眼",
+          "shortName": "P4开场与石化眼",
+          "officialName": "开场",
           "startTime": "",
           "endTime": "",
-          "notes": "P4开场机制，石化眼靠近场中，人群目标圈外",
+          "notes": "前四重AOE读条、减伤排轴及首轮石化眼",
           "exportPresetMapTo": "P4全流程,全流程,P4石化眼,石化眼",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -245,11 +245,11 @@
         },
         {
           "id": "m2",
-          "shortName": "一运：妖星乱舞",
-          "officialName": "妖星乱舞",
+          "shortName": "一二轮大十字",
+          "officialName": "大十字",
           "startTime": "",
           "endTime": "",
-          "notes": "P4一运跑位机制",
+          "notes": "真假石化、加速度、水雷分散分摊及混沌水火处理",
           "exportPresetMapTo": "P4一运",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -259,11 +259,11 @@
         },
         {
           "id": "m3",
-          "shortName": "大十字与双腕死刑",
-          "officialName": "大十字",
+          "shortName": "鸳鸯锅大十字",
+          "officialName": "鸳鸯锅",
           "startTime": "",
           "endTime": "",
-          "notes": "大十字机制处理及终末双腕死刑应对",
+          "notes": "超越死亡与亚拉戈领域的解密站位及蓝紫区处理",
           "exportPresetMapTo": "大十字",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -273,11 +273,11 @@
         },
         {
           "id": "m4",
-          "shortName": "二运：终结与轮回",
-          "officialName": "终结与轮回",
+          "shortName": "魔法储存与放出",
+          "officialName": "魔法储存",
           "startTime": "",
           "endTime": "",
-          "notes": "P4二运机制处理",
+          "notes": "同真异假判断，结合冰雷真假与钢铁月环安全区",
           "exportPresetMapTo": "P4二运",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -287,11 +287,11 @@
         },
         {
           "id": "m5",
-          "shortName": "P4最终狂暴",
+          "shortName": "P4狂暴",
           "officialName": "最终狂暴",
           "startTime": "",
           "endTime": "",
-          "notes": "最终狂暴读条及输出判定",
+          "notes": "最终输出判定",
           "exportPresetMapTo": "P4最终狂暴",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -309,11 +309,11 @@
       "mechanics": [
         {
           "id": "m1",
-          "shortName": "P5开场与死刑",
-          "officialName": "P5开场",
+          "shortName": "开场与三连魔击",
+          "officialName": "连续究极",
           "startTime": "",
           "endTime": "",
-          "notes": "进入P5后的转场伤害及开场死刑",
+          "notes": "连续究极4连AOE与三连魔击伤害分摊",
           "exportPresetMapTo": "P5开场",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -323,11 +323,11 @@
         },
         {
           "id": "m2",
-          "shortName": "一运",
-          "officialName": "一运",
+          "shortName": "洪水与癫狂交响曲",
+          "officialName": "洪水",
           "startTime": "",
           "endTime": "",
-          "notes": "P5首个大型运动会机制",
+          "notes": "步进直线洪水躲避，及核爆/神圣红蓝圈死刑处理",
           "exportPresetMapTo": "P5一运",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -337,11 +337,11 @@
         },
         {
           "id": "m3",
-          "shortName": "二运",
-          "officialName": "二运",
+          "shortName": "三星与灾祟",
+          "officialName": "三星",
           "startTime": "",
           "endTime": "",
-          "notes": "P5进阶运动会机制",
+          "notes": "冰火雷三色塔易伤处理，叠加二择钢铁月环",
           "exportPresetMapTo": "P5二运",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -351,11 +351,11 @@
         },
         {
           "id": "m4",
-          "shortName": "三运与软狂暴",
-          "officialName": "三运",
+          "shortName": "混沌末世地火",
+          "officialName": "混沌末世",
           "startTime": "",
           "endTime": "",
-          "notes": "软狂暴阶段连续机制应对",
+          "notes": "步进地火(巴哈地火模式)及复读连续究极",
           "exportPresetMapTo": "P5三运",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
@@ -365,11 +365,11 @@
         },
         {
           "id": "m5",
-          "shortName": "最终狂暴",
+          "shortName": "终局及狂暴",
           "officialName": "狂暴",
           "startTime": "",
           "endTime": "",
-          "notes": "最终输出判定与绝境战尾声",
+          "notes": "结尾阶段及最终狂暴（剩余机制待补全）",
           "exportPresetMapTo": "P5狂暴,P5最终狂暴",
           "errorPoints": [
             { "id": "ep1", "name": "机制处理错误", "isDeleted": false },
